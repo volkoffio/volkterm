@@ -9,7 +9,9 @@ the conversation away from the desk. It is a fork of [agterm](https://github.com
 
 This repository holds the releases, the documentation and the issue tracker; the source is kept separately.
 
-![VolkTerm in 27 seconds: workspace groups, tiled agents, the dashboard, answering an agent's spec, the file preview, a focused tile](docs/screenshots/demo.gif)
+![VolkTerm in 46 seconds: a new workspace, Ask About Selection, tiles, the editor, stage boards, the strip layout, sticky notes, the file tree, the dashboard, a control-API dialog, subscriptions and their limits](docs/screenshots/demo.gif)
+
+[Watch it at full speed with sound (MP4, 1:32)](https://github.com/volkoffio/volkterm/raw/main/docs/screenshots/volkterm-demo.mp4)
 
 <details>
 <summary>Screenshots</summary>
@@ -77,6 +79,13 @@ and offers to restart. Live sessions keep running through the restart.
 - **Several windows**, one per screen if you like, restored where they were; a session, workspace or group moves to
   another window, still running.
 - **Reading width.** A maximized tile, and a workspace's only tile, are centered as a reading column.
+- **Strip layout.** A workspace can lay its sessions out as columns side by side, scrolled sideways, so a new
+  session never squeezes the others.
+- **Dock a tile to an edge** of its workspace, left, right, top or bottom; the strip or the tiles fill the rest.
+- **Stage boards.** A workspace's sessions become tasks in a workflow's columns; only the columns marked as tiles stay
+  on screen, and the rest keep running out of the way.
+- **Dashboard (⇧⌘G).** Every agent's live output at once, colored by status.
+- **Sticky notes** on a session's terminal, with to-do items, six colors and a place that follows the tile.
 - **New-workspace wizard (⇧⌘N).** A folder and a number of tiles, some running Claude, Codex or another agent.
 
 **Agents**
@@ -104,6 +113,8 @@ and offers to restart. Live sessions keep running through the restart.
 
 - **Agents come back after a reboot.** In Live sessions mode each pane's command line is replayed exactly as typed,
   with the agent's conversation resumed. Plain shells come back in their directory with their last screen.
+- **Sessions start in turn** after a restore: every pane gets its shell at once and its program when the Mac has room,
+  so fifty agents coming back do not slow everything down.
 - **Checkpoints** of every window, workspace and session, exportable to another Mac.
 
 **Phone**
@@ -112,12 +123,19 @@ and offers to restart. Live sessions keep running through the restart.
   agent's screen for its menus and slash commands, file links, splits, subscription limits and notifications. It
   connects peer-to-peer (VolkTerm ▸ Pair Phone…), to several Macs at once.
 
+**Deluxe**
+
+- **Browser tiles**: one web account per tile on the system WebKit, or a headless Chrome for development that agents
+  drive with `volktermctl browser`.
+- **Calendar**: an agenda tile and meeting reminders from macOS Calendar.
+- **Wallpaper**: a plugin's page behind translucent tiles, per workspace or group, with its own brightness.
+
 **Everything else**
 
 - **Plugins** add menu items, title-bar buttons and a sidebar widget from a folder of HTML and a manifest.
 - **Proxies** for VolkTerm's own connections and new shells, and per agent command.
 - **Interface** in English, Russian, German and Simplified Chinese.
-- **Themes**: 512 bundled, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
+- **Themes**: 600 bundled, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
 - **Keymap and hooks**: rebind every action, bind shell lines to chords, run scripts on events.
 - **Remote sessions**: attach a live session running on another Mac over SSH.
 
@@ -149,6 +167,9 @@ own layout, show you a report in an overlay or ask you a question in a dialog.
 
 Found a bug or want something? [Open an issue](https://github.com/volkoffio/volkterm/issues/new/choose). For a bug,
 the VolkTerm version (VolkTerm ▸ About), your macOS version and the steps that show it help most.
+If VolkTerm hangs, crashes or grows in memory, **Help ▸ Report a Problem…** writes a report to attach to an email
+to support@volkterm.volkoff.io: VolkTerm's own log, the crash and hang reports macOS keeps about it, and its settings
+without secrets; nothing from your terminals.
 
 ## Credits
 
