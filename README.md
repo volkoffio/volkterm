@@ -43,14 +43,14 @@ Releases run on **Apple Silicon and Intel Macs with macOS 14 or later**.
 Homebrew:
 
 ```sh
-brew tap baffolobill/tap
-brew trust baffolobill/tap      # Homebrew loads third-party taps only once trusted
+brew tap volkoffio/tap
+brew trust volkoffio/tap      # Homebrew loads third-party taps only once trusted
 brew install --cask volkterm
 ```
 
 The cask also puts `volktermctl` on your `PATH`.
 
-Direct download: take the latest `.dmg` from [Releases](https://github.com/baffolobill/volkterm/releases), open it and
+Direct download: take the latest `.dmg` from [Releases](https://github.com/volkoffio/volkterm/releases), open it and
 drag `volkterm.app` into `/Applications`. Releases are not notarized by Apple yet, so a downloaded copy is blocked on
 first launch. Clear the download flag once:
 
@@ -147,7 +147,7 @@ own layout, show you a report in an overlay or ask you a question in a dialog.
 
 ## Issues
 
-Found a bug or want something? [Open an issue](https://github.com/baffolobill/volkterm/issues/new/choose). For a bug,
+Found a bug or want something? [Open an issue](https://github.com/volkoffio/volkterm/issues/new/choose). For a bug,
 the VolkTerm version (VolkTerm ▸ About), your macOS version and the steps that show it help most.
 
 ## Credits

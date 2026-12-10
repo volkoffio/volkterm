@@ -1465,7 +1465,7 @@ for that slot. The raw open reply echoes `result.pane` for pane placement. The l
 are retained across both styles, including after owner closure; pending requests are never evicted.
 App shutdown can interrupt polling. Ask emits no events.
 
-See the [ask command reference](https://github.com/baffolobill/volkterm/blob/main/docs/commands.md) for appearance, input priority,
+See the [ask command reference](https://github.com/volkoffio/volkterm/blob/main/docs/commands.md) for appearance, input priority,
 hiding under covers, and cancellation rules.
 
 ## quick

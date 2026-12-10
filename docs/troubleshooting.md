@@ -305,7 +305,7 @@ If a Live pane loses its responsible process, commands in it can become responsi
 repeat the consent request.
 
 Read `liveAttribution` and `splitLiveAttribution` in `volktermctl tree --json`;
-the [tree reference](https://github.com/baffolobill/volkterm/blob/main/docs/commands.md) defines the values.
+the [tree reference](https://github.com/volkoffio/volkterm/blob/main/docs/commands.md) defines the values.
 A pane marked `supervisor` keeps microphone requests attributed to volkterm after you quit and relaunch
 volkterm. App Data is expected to behave the same, but has not been checked.
 
@@ -346,5 +346,5 @@ If you run a coding agent inside volkterm (Claude Code or Codex with the volkter
 
 Otherwise open one directly:
 
-- Bug: <https://github.com/baffolobill/volkterm/issues/new?template=bug.yml>
-- Idea or question: <https://github.com/baffolobill/volkterm/issues/new?template=idea.yml>
+- Bug: <https://github.com/volkoffio/volkterm/issues/new?template=bug.yml>
+- Idea or question: <https://github.com/volkoffio/volkterm/issues/new?template=idea.yml>
