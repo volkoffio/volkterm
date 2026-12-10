@@ -16,11 +16,11 @@ This repository holds the releases, the documentation and the issue tracker; the
 <details>
 <summary>Screenshots</summary>
 
-Workspace groups in the sidebar, four agents tiled in one workspace, the file tree:
+Four agents tiled in one workspace, workspace groups in the sidebar, an agent's question waiting for an answer:
 
 ![Tiled agents](docs/screenshots/main.png)
 
-The file tree and a Markdown preview beside the tiles:
+The strip layout with the file tree and a Markdown spec rendered beside the agents:
 
 ![Markdown preview](docs/screenshots/preview.png)
 
@@ -28,13 +28,25 @@ An agent's spec with open questions, opened from a ⌘-click on its path, answer
 
 ![Editor popup](docs/screenshots/editor-popup.png)
 
-One tile maximized as a reading column, the others out of sight:
+One tile maximized as a reading column:
 
 ![Focused tile](docs/screenshots/focus-tile.png)
 
-The dashboard: every agent's live output at once, colored by status:
+A stage board: tasks in a workflow's columns, the ones in progress on screen as tiles:
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Stage board](docs/screenshots/board.png)
+
+The strip layout: columns side by side, scrolled sideways, with the strip dock along the foot:
+
+![Strip layout](docs/screenshots/strip.png)
+
+Sticky notes on the tiles, with to-do items:
+
+![Sticky notes](docs/screenshots/notes.png)
+
+An agent told to continue after its rate limit, the subscription's limits at the foot of the sidebar:
+
+![Subscription limits](docs/screenshots/limits.png)
 
 </details>
 
