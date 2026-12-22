@@ -1,5 +1,7 @@
 # VolkTerm - a terminal for running many coding agents at once
 
+**[Website](https://volkterm.volkoff.io)** · [Download](https://github.com/volkoffio/volkterm/releases/latest) · [Command reference](docs/commands.md) · [FAQ](docs/faq.md)
+
 VolkTerm is a native macOS terminal built on [Ghostty](https://ghostty.org)'s engine, for working with several coding
 agents at once: a workspace is a screen of terminal tiles, workspaces sit in groups, a file tree and a VS Code editor
 live beside the tiles, every agent comes back after a reboot exactly as it was started, and a phone app keeps you in
@@ -13,8 +15,42 @@ This repository holds the releases, the documentation and the issue tracker; the
 
 [Watch it at full speed with sound (MP4, 1:32)](https://github.com/volkoffio/volkterm/raw/main/docs/screenshots/volkterm-demo.mp4)
 
+## Install
+
+Releases run on **Apple Silicon and Intel Macs with macOS 14 or later**.
+
+Homebrew:
+
+```sh
+brew tap volkoffio/tap
+brew trust volkoffio/tap      # Homebrew loads third-party taps only once trusted
+brew install --cask volkterm
+```
+
+The cask also puts `volktermctl` on your `PATH`.
+
+Direct download: take the latest `.dmg` from [Releases](https://github.com/volkoffio/volkterm/releases), open it and
+drag `volkterm.app` into `/Applications`. Releases are not notarized by Apple yet, so a downloaded copy is blocked on
+first launch. Clear the download flag once:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/volkterm.app
+```
+
+or open it from **System Settings ▸ Privacy & Security ▸ Open Anyway**. Homebrew clears the flag itself. Then put the
+CLI on your `PATH` with **Help ▸ Install Command Line Tool…**; the same menu installs the agent status hooks and the
+agent skill.
+
+**Updates.** VolkTerm checks this repository once a day; when a newer release is out, an arrow appears in the title
+bar, and **Update** installs it in the background (through Homebrew for a cask install, from the release otherwise)
+and offers to restart. Live sessions keep running through the restart.
+
+If VolkTerm is useful to you, a star on this repository helps others find it.
+
+## Screenshots
+
 <details>
-<summary>Screenshots</summary>
+<summary>Show the screenshots</summary>
 
 Four agents tiled in one workspace, workspace groups in the sidebar, an agent's question waiting for an answer:
 
@@ -49,36 +85,6 @@ An agent told to continue after its rate limit, the subscription's limits at the
 ![Subscription limits](docs/screenshots/limits.png)
 
 </details>
-
-## Install
-
-Releases run on **Apple Silicon and Intel Macs with macOS 14 or later**.
-
-Homebrew:
-
-```sh
-brew tap volkoffio/tap
-brew trust volkoffio/tap      # Homebrew loads third-party taps only once trusted
-brew install --cask volkterm
-```
-
-The cask also puts `volktermctl` on your `PATH`.
-
-Direct download: take the latest `.dmg` from [Releases](https://github.com/volkoffio/volkterm/releases), open it and
-drag `volkterm.app` into `/Applications`. Releases are not notarized by Apple yet, so a downloaded copy is blocked on
-first launch. Clear the download flag once:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/volkterm.app
-```
-
-or open it from **System Settings ▸ Privacy & Security ▸ Open Anyway**. Homebrew clears the flag itself. Then put the
-CLI on your `PATH` with **Help ▸ Install Command Line Tool…**; the same menu installs the agent status hooks and the
-agent skill.
-
-**Updates.** VolkTerm checks this repository once a day; when a newer release is out, an arrow appears in the title
-bar, and **Update** installs it in the background (through Homebrew for a cask install, from the release otherwise)
-and offers to restart. Live sessions keep running through the restart.
 
 ## What it does
 
