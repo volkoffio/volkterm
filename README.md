@@ -196,4 +196,5 @@ without secrets; nothing from your terminals.
 
 ## License
 
-MIT, as agterm. See [LICENSE](LICENSE).
+VolkTerm is free to use, with paid features; see [LICENSE](LICENSE). It is based on agterm, under the MIT license in
+[LICENSE-MIT](LICENSE-MIT). The documentation and the cookbook are under the MIT license too.

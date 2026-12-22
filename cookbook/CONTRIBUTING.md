@@ -85,4 +85,4 @@ Expect questions on all three. A recipe that is correct but silent about closing
 
 ## License
 
-Recipes ship under the MIT license that covers the rest of the repository. Send only work you are free to license that way, and say where a ported script came from.
+Recipes ship under the MIT license ([LICENSE-MIT](../LICENSE-MIT)), unlike the VolkTerm app itself. Send only work you are free to license that way, and say where a ported script came from.
