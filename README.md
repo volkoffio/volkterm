@@ -11,9 +11,9 @@ the conversation away from the desk. It is a fork of [agterm](https://github.com
 
 This repository holds the releases, the documentation and the issue tracker; the source is kept separately.
 
-![VolkTerm in 46 seconds: a new workspace, Ask About Selection, tiles, the editor, stage boards, the strip layout, sticky notes, the file tree, the dashboard, a control-API dialog, subscriptions and their limits](docs/screenshots/demo.gif)
+[![VolkTerm in 46 seconds: a new workspace, Ask About Selection, tiles, the editor, stage boards, the strip layout, sticky notes, the file tree, the dashboard, a control-API dialog, subscriptions and their limits](docs/screenshots/demo.gif)](https://youtu.be/zTVRAG1wM5c)
 
-[Watch it at full speed with sound (MP4, 1:32)](https://github.com/volkoffio/volkterm/raw/main/docs/screenshots/volkterm-demo.mp4)
+**[▶ Watch the tour with sound on YouTube (1:32)](https://youtu.be/zTVRAG1wM5c)**
 
 ## Install
 
