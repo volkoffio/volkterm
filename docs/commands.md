@@ -1468,6 +1468,46 @@ App shutdown can interrupt polling. Ask emits no events.
 See the [ask command reference](https://github.com/volkoffio/volkterm/blob/main/docs/commands.md) for appearance, input priority,
 hiding under covers, and cancellation rules.
 
+## assistant
+
+`volktermctl assistant [show|hide|toggle]` — a floating chat where the user asks for things in words and an agent of theirs
+(Claude Code or Codex, on their subscription) does them through `volktermctl mcp`. Tree top level: `assistant: true`
+while shown. Every subcommand answers with `assistant {visible, running, agent, agents}`.
+
+- `assistant ask TEXT` — show it and ask; returns at once and errors while a request runs or when nobody is chosen to answer.
+- `assistant log [--all] [--json]` — the conversation with every command it ran and what came back; `--all` every kept one.
+- `assistant new`, `assistant stop`, `assistant agent [NAME]` (read, or choose who answers).
+
+## mcp
+
+`volktermctl mcp [--confirm-agents]` — an MCP server on stdin/stdout for any MCP client:
+`{"command": "volktermctl", "args": ["mcp"]}`. Tools: `find_commands`, `run_command`, `list_sessions` (by subscription, status,
+idle and unused time, across windows), `list_agents`, `start_agent`,
+`guide` (how to write a workflow, an automation or a plugin), `save_automation`, `read_plugin`, `save_plugin`. Commands that run a program, type into a session, close or
+delete something wait for the user's approval in a dialog; a few (events, attach plumbing, sign-in) are refused. Tokens are
+masked in answers. An agent inside a session should call `volktermctl` directly instead.
+
+## settings
+
+`volktermctl settings list [WORDS]` — what the Settings window holds (fonts, sizes, opacity, notifications, status glyphs,
+interface elements) as `result.settings`: `key`, `title`, `pane`, `value`, `defaultValue`, and `values` or `minimum`/`maximum`.
+`volktermctl settings set KEY VALUE` changes one and returns it; `default` takes it back; a value that does not fit is refused.
+Theme, proxy, restore mode, reading width, wallpaper and agent context have commands of their own.
+
+## editor
+
+Editor tiles: `session new --editor [--file PATH[:LINE]]…` makes a tile for writing text (Markdown) and code, on an empty draft
+without `--file`. Commands take `--target` (else the active editor tile, else the window's only one) and `--tab` (position from
+1, id or prefix, name or path; the current document by default): `editor tabs`, `open FILE[:LINE] [--encoding E]`, `new [TEXT|-] [--title T]
+[--language L]`, `read`, `write TEXT|- [--append]`, `save [--as PATH] [--encoding E] [--overwrite]`, `revert`, `tab select T`, `tab close [T]
+[--discard]`. A draft has no file and is kept as it is typed, a closed one included; a file is written only by `save`, which
+refuses one that changed on disk since it was opened (exit 1; `--overwrite` or `revert`). `write` shows in the tile at once and
+the person can undo it. A file can be up to 1 GB (`editor read` prints up to 16 MB, one
+request carries up to 1 MB). Its encoding is recognised and kept by a save; `editor open FILE --encoding windows-1251` reads it
+in another, `editor save --encoding utf-8` writes it in one, and `editor tabs` shows any but UTF-8. The tree node reads it back as `editor.tabs[{id, name, path, language, unsaved,
+current, encoding}]` and `canvas {editor: true}`. Protocol args `editor {files, text, title, language, tab, path, append, overwrite,
+discard, encoding}`, answers `result.editor {tab, tabs, text, path}`. Event `editor.saved` (`payload.text` the path).
+
 ## quick
 
 `volktermctl quick [show|hide|toggle] [--agent]` — `--agent` is the quick agent, the same panel running the

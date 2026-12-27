@@ -118,6 +118,10 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Notifications** when an agent finishes or stops on an error, all kept in the bell at the bottom of the sidebar.
 - **Ask About Selection (⇧⌘A)** quotes selected text into the agent's prompt; a side agent answers questions about a
   file you are reading.
+- **Assistant (⌃⇧A; Ctrl+Alt+A on Windows and Linux).** Say what you want instead of clicking: "copy this workspace", "which sessions have I not used for a day",
+  "start claude in ~/dev/app with /review". Runs on your own Claude Code or Codex, only through VolkTerm's commands, and asks
+  before running programs, typing into sessions or closing anything. It changes settings and writes board workflows, automations and
+  plugins too. `volktermctl mcp` gives the same tools to any MCP client.
 - **Agent updates.** VolkTerm ▸ Update Claude Code… and Update Codex… update them the way they were installed and
   restart their sessions, each resuming its conversation.
 
@@ -126,6 +130,8 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **File tree** beside the tiles, following the focused tile's directory.
 - **Preview and edit** any file: Markdown rendered like GitHub, code in the VS Code editor with a diff against the last
   commit. ⌘-click a path an agent prints to open it in an editor popup and answer in place.
+- **A tile to write in.** Letters, messages, specs and code beside the terminals (⌥⌘E): drafts are kept as you type with no
+  file to name, Markdown has a toolbar and a formatted view, and Send to… hands the text to an agent. `volktermctl editor`.
 
 **Restore**
 
