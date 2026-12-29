@@ -94,7 +94,7 @@ command line stay English.
 
 **What does a license add?**
 VolkTerm works without one. A license adds what saves time when several agents and subscriptions are at work:
-more than 6 sessions open at once, agents that continue by themselves after a lost connection or a spent limit,
+more than 6 terminals open at once (page, browser, editor and plugin tiles are not counted), agents that continue by themselves after a lost connection or a spent limit,
 Continue as, side agents that answer questions about a file, stage boards, an agent resumed in a session reopened from
 the history, an agent's context kept small (`/compact` and `/handoff` on their own), and every session on the phone
 instead of the top one and those the phone opened. Without a license those

@@ -67,4 +67,4 @@ The filter is per window. The script acts on the frontmost window's tree, so a p
 
 Selecting a session outside the marked set switches the filter off and keeps the set, so jumping out and back costs one `workspace filter on`.
 
-The flagged sidebar view is a flat session list and ignores the filter entirely.
+The dashboard lists its own sessions and ignores the filter entirely.

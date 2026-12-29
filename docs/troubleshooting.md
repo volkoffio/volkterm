@@ -11,7 +11,7 @@ Paths assume the defaults. When `VOLKTERM_STATE_DIR` is set, the state files mov
 - **Settings**: `~/Library/Application Support/volkterm/settings.json`.
 - **Window and session state**: `~/Library/Application Support/volkterm/windows.json` plus one `windows/<id>.json` per window.
 - **Control socket**: `~/Library/Application Support/volkterm/volkterm.sock` (or `$VOLKTERM_CONTROL_SOCKET` when set). A spawned shell sees the bound path in `$VOLKTERM_SOCKET`.
-- **Logs**: the macOS unified logging system, under the subsystem `com.volkoffhq.volkterm`.
+- **Logs**: the macOS unified logging system, under the subsystem `com.volkoffio.volkterm`.
 
 ## Reading the logs
 
@@ -19,13 +19,13 @@ volkterm logs to the unified logging system, so use `log` or Console:
 
 ```bash
 # the last 30 minutes, all categories
-log show --predicate 'subsystem == "com.volkoffhq.volkterm"' --info --last 30m
+log show --predicate 'subsystem == "com.volkoffio.volkterm"' --info --last 30m
 
 # follow live while you reproduce the problem
-log stream --predicate 'subsystem == "com.volkoffhq.volkterm"' --info
+log stream --predicate 'subsystem == "com.volkoffio.volkterm"' --info
 
 # narrow to one area
-log show --predicate 'subsystem == "com.volkoffhq.volkterm" && category == "CustomCommandRunner"' --info --last 30m
+log show --predicate 'subsystem == "com.volkoffio.volkterm" && category == "CustomCommandRunner"' --info --last 30m
 ```
 
 The categories are `GhosttyApp`, `GhosttySurfaceView`, `WatermarkRenderer`, `NotificationManager`, `SettingsView`, `SettingsModel`, `CustomCommandRunner`, and `ControlServer`. In Console.app, filter on the same subsystem.
@@ -291,7 +291,7 @@ instead, which later releases keep satisfying.
 To recover the Accessibility grant, remove the stale row and grant the installed release fresh:
 
 ```
-tccutil reset Accessibility com.volkoffhq.volkterm
+tccutil reset Accessibility com.volkoffio.volkterm
 ```
 
 Then open System Settings ▸ Privacy & Security ▸ Accessibility, remove any lingering volkterm entry with the

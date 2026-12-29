@@ -92,6 +92,6 @@ The filter is per window. The script reads and writes the frontmost window's tre
 
 Selecting a session outside the marked set switches the filter off and keeps the set, so jumping out and back costs one more press of the same chord.
 
-The flagged sidebar view is a flat session list and ignores the filter entirely.
+The dashboard lists its own sessions and ignores the filter entirely.
 
 `ctrl+a` becomes a leader once bound, so volkterm consumes it and it no longer reaches the terminal. If you rely on ⌃A for beginning-of-line in readline, or as a tmux prefix, pick another leader.

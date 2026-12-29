@@ -93,7 +93,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Tiled workspaces.** A workspace is one screen and each of its sessions a tile, as in VS Code: split right or down
   from the tile header (⌘D, ⇧⌘D), drag a divider to resize, ⌥⌘ + arrows to move between tiles, and drag a tile by its
   header beside another or onto it to swap. The sidebar lists sessions in screen order.
-- **Workspace groups** with colors and icons, a flagged working set, a focus filter, and recency switching (Ctrl-Tab).
+- **Workspace groups** with colors and icons, a focus filter, and recency switching (Ctrl-Tab).
 - **Several windows**, one per screen if you like, restored where they were; a session, workspace or group moves to
   another window, still running.
 - **Reading width.** A maximized tile, and a workspace's only tile, are centered as a reading column.
@@ -102,7 +102,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Dock a tile to an edge** of its workspace, left, right, top or bottom; the strip or the tiles fill the rest.
 - **Stage boards.** A workspace's sessions become tasks in a workflow's columns; only the columns marked as tiles stay
   on screen, and the rest keep running out of the way.
-- **Dashboard (⇧⌘G).** Every agent's live output at once, colored by status.
+- **Dashboard (⇧⌘G).** The sessions you choose from every workspace, live side by side on one screen, typed into as usual.
 - **Sticky notes** on a session's terminal, with to-do items, six colors and a place that follows the tile.
 - **New-workspace wizard (⇧⌘N).** A folder and a number of tiles, some running Claude, Codex or another agent.
 
@@ -125,6 +125,13 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Agent updates.** VolkTerm ▸ Update Claude Code… and Update Codex… update them the way they were installed and
   restart their sessions, each resuming its conversation.
 
+**Apps and pipelines**
+
+- **Apps.** Small programs in tiles of their own, each with an SQLite database. Two come with VolkTerm: Board for Jira and the New Year
+  Tree. Write one in JavaScript or TypeScript (`volktermctl app new`), ask an agent for one, turn a web site into one, or install one
+  from GitHub. Before an app is installed you see the commands, folders and sites it asks for, and it gets nothing else.
+- **Pipelines.** Longer work in steps: commands, agents and your approval before anything goes out. A run goes on after a restart.
+
 **Files**
 
 - **File tree** beside the tiles, following the focused tile's directory.
@@ -145,12 +152,13 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 - **VolkTerm Remote** for iPhone, iPad and Android: your sessions as chats, answered by text or voice, with the
   agent's screen for its menus and slash commands, file links, splits, subscription limits and notifications. It
-  connects peer-to-peer (VolkTerm ▸ Pair Phone…), to several Macs at once.
+  connects peer-to-peer (VolkTerm ▸ Pair Phone…), to several Macs at once. The Android app is the `.apk` in
+  [Releases](https://github.com/volkoffio/volkterm/releases/latest).
 
 **Deluxe**
 
 - **Browser tiles**: one web account per tile on the system WebKit, or a headless Chrome for development that agents
-  drive with `volktermctl browser`.
+  drive with `volktermctl browser`, and Playwright's pages beside the agent that opened them.
 - **Calendar**: an agenda tile and meeting reminders from macOS Calendar.
 - **Wallpaper**: a plugin's page behind translucent tiles, per workspace or group, with its own brightness.
 
