@@ -194,6 +194,7 @@ own layout, show you a report in an overlay or ask you a question in a dialog.
 - [FAQ](docs/faq.md): windows, restarts and Live sessions, updates, agents, the phone app, the license.
 - [Troubleshooting](docs/troubleshooting.md): where logs and config live, and the common problems.
 - [Cookbook](cookbook/): complete workflows built on `volktermctl`, each a directory with a README and its scripts.
+- [Translations](translations/): the app's texts in German, Russian and Chinese. Something reads wrong? Correct the line and open a pull request.
 
 ## Issues
 
