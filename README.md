@@ -103,6 +103,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Stage boards.** A workspace's sessions become tasks in a workflow's columns; only the columns marked as tiles stay
   on screen, and the rest keep running out of the way.
 - **Dashboard (⇧⌘G).** The sessions you choose from every workspace, live side by side on one screen, typed into as usual.
+  Its row stands at the top of the sidebar while anything is on it: drag sessions onto it, and pick tiles or a strip.
 - **Sticky notes** on a session's terminal, with to-do items, six colors and a place that follows the tile.
 - **New-workspace wizard (⇧⌘N).** A folder and a number of tiles, some running Claude, Codex or another agent.
 
@@ -167,7 +168,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 - **Plugins** add menu items, title-bar buttons and a sidebar widget from a folder of HTML and a manifest.
 - **Proxies** for VolkTerm's own connections and new shells, and per agent command.
 - **Interface** in English, Russian, German and Simplified Chinese.
-- **Themes**: 600 bundled, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
+- **Themes**: 600 bundled, a browser with a preview of each and search by color, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
 - **Keymap and hooks**: rebind every action, bind shell lines to chords, run scripts on events.
 - **Remote sessions**: attach a live session running on another Mac over SSH.
 

@@ -105,7 +105,7 @@ Nothing closes. Sessions over 6 stay open and keep running; a new one opens once
 new-workspace wizard offers only as many terminals as can still open. A stage board keeps its columns and every task its
 stage, but all its sessions show as tiles until a license is back.
 
-## Phone app
+## Remote Control: the phone app
 
 **Can I start a message on the phone and finish it on the Mac?**
 Yes. What you type in a chat is kept with the session on the Mac as you type. The tile on the Mac then shows a pencil

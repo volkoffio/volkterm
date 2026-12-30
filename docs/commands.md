@@ -258,12 +258,9 @@ from the top-level `zoomedSurface`. Workspace nodes carry
 set — the read side of `workspace focus`, distinct from `active` the SELECTED workspace; omitted on
 non-members, and absent entirely when nothing is marked. Membership is reported INDEPENDENTLY of whether
 the filter is applied, so a marked-but-not-filtering set reads back too; a workspace ROW RENDERS in the
-sidebar iff `sidebarVisible && ((sidebarMode == "tree" && (!workspaceFilter || focused)) || (sidebarMode == "flagged" &&
-sidebarFlaggedLayout == "tree" && one of its sessions is flagged))`, every term on the
-same tree response — the sidebar hidden renders nothing, `flagged` mode renders NO workspace rows under
-the flat layout and, under the tree layout, the workspaces holding a session on the dashboard whatever the filter
-says, `tree` mode with the filter OFF renders the whole tree regardless of membership, and only `tree`
-mode with the filter ON narrows visibility to the members), and `collapsed` (whether this workspace is COLLAPSED in the sidebar tree — the read side of
+sidebar iff
+`sidebarVisible && (!workspaceFilter || focused)`, every term on the
+same tree response, whether or not the dashboard is on screen), and `collapsed` (whether this workspace is COLLAPSED in the sidebar tree — the read side of
 `workspace collapse`/`workspace expand` and `workspace new --collapsed`; `true` when collapsed, omitted
 when expanded, so an all-expanded tree carries no `collapsed` keys).
 
@@ -273,9 +270,7 @@ timeout in milliseconds, omitted when the setting is Disabled), `sidebarVisible`
 window's sidebar is currently shown — the read side of the write-only `sidebar` command, so a script
 can restore it, e.g. a tmux-style zoom that hides the sidebar and must re-show it only when it was
 visible before), `sidebarMode` (`tree` or `flagged` — the sidebar view mode, the read side of
-`sidebar mode`), `sidebarFlaggedLayout` (`flat` or `tree` — how the dashboard list is arranged, the read side
-of `sidebar flagged-layout`; app-wide, so every window reports the same value, under the ordinary tree
-too), `sidebarBoardLayout` (`list` or `stages`, the read side of `sidebar board-layout`; app-wide too), `sidebarWidth` (the sidebar divider position in points, the read side of
+`sidebar mode`), `sidebarBoardLayout` (`list` or `stages`, the read side of `sidebar board-layout`; app-wide, so every window reports the same value), `sidebarWidth` (the sidebar divider position in points, the read side of
 `sidebar width`, reported here and nowhere else), `workspaceFilter` (whether the window's workspace focus filter is currently APPLIED —
 the flag half of the focus set, whose member half is each workspace node's `focused`; the read side of
 `workspace filter`, so a script can record the filter state, restore it, or make the toggle idempotent),
@@ -287,9 +282,10 @@ every window reports the same value), `zoomedSurface`
 write-only `surface zoom` command, so a script can check "is it already zoomed" and
 record-then-restore. `quick` is app-level and independent of any window's zoom, and it WINS: with the
 panel zoomed this reports `quick` even while that window's own session zoom is armed and rendering, so
-record-then-restore must read it BEFORE zooming the panel, not after), the read side of `dashboard`: `dashboardShown` (`true` while the dashboard is on
-screen, else omitted) and `dashboardMembers` (the ids of the sessions on it, in sidebar order, whether it is shown or not; omitted
-when it is empty), plus `limits` (each subscription's usage as Claude Code's status line last reported it:
+record-then-restore must read it BEFORE zooming the panel, not after), the read side of `dashboard`: `dashboardShown` (whether the dashboard is on
+screen), `dashboardMembers` (the ids of the sessions on it, in screen order, whether it is shown or not; omitted
+when it is empty), `dashboardArrangement` (`tiles` or `strip`; omitted when it is empty) and `dashboardCollapsed` (`true` while its
+sidebar row is folded, else omitted), plus `limits` (each subscription's usage as Claude Code's status line last reported it:
 `account` — the agent command's name; an agent started by hand takes the name of the one command that is the bare `claude`, else `claude` — and `fiveHour` / `sevenDay`
 with `percent` and `resetsAt` in Unix seconds, and `sessions`, how many open sessions run as it, across
 windows; a window drops out once it starts over, a row once it has no window and no session; app-wide), `pickPending` (the id of the native picker currently awaiting an answer in this
@@ -299,7 +295,7 @@ and `app` (which volkterm is serving this socket: `version`, plus
 reading the tree gets its version floor without a second round-trip; it is not duplicated onto
 `window.list`, where a caller uses `version` instead). `idleMs` is live
 and grows while the window is idle, so it is on `tree` only, never `window.list`; `sidebarVisible` is on
-both; `sidebarMode`, `sidebarWidth`, `workspaceFilter`, `quickVisible`, `zoomedSurface`, the two
+both; `sidebarMode`, `sidebarWidth`, `workspaceFilter`, `quickVisible`, `zoomedSurface`, the
 `dashboard*` fields, `pickPending`, and `askPending`
 are `tree`-only (a GUI/keyboard change would leave a cached copy stale). All of those are read-only
 projections of live GUI state. `app` is the one CONSTANT among them, and is absent from `window.list`
@@ -345,20 +341,20 @@ buys nothing. A caller with no tree uses `version`.
   into the set leaving the filter flag EXACTLY as it was. `add` never switches the filter on: that is
   what makes a multi-workspace set buildable, since a mark that narrowed the tree would hide the rows
   still to be marked, so mark several and apply once with `workspace filter on`.
-  Per-window and persisted; orthogonal to `sidebar mode` (the dashboard list ignores the filter in both layouts).
+  Per-window and persisted; orthogonal to `sidebar mode` (the Dashboard row ignores the filter).
   While the filter is applied, `session go` navigation is scoped to the marked workspaces' sessions (and
   to the dashboard's sessions while it is shown); an explicit `session select` of a session outside the set switches
   the filter OFF while KEEPING the set, so re-applying it costs one `workspace filter on`.
-  That reveal is TREE-MODE ONLY: the dashboard list is cross-workspace and ignores the marked set, so
+  That reveal never happens on the dashboard, which is cross-workspace and ignores the marked set:
   selecting an off-set session there leaves the filter applied.
   The converse also holds for the commands listed below, and it MOVES THE SELECTION: when one of them
   leaves the selected session invisible, the most recently used session still visible is selected instead
   — read back as `active` on `tree`. The transitions that do it: `workspace focus on` and a narrowing `toggle`; a
   `workspace focus off` that drops the selected session's workspace while the remaining members keep the
   filter applied; `workspace filter on`; both `sidebar mode` flips; and `session flag off` on the selected
-  session while the dashboard list is up and others remain on it.
+  session while the dashboard is shown and others remain on it.
   A visible set with NO sessions is the one exception — nothing to move to, so the selection stays. The
-  same commands repair it, so `session flag on` into an empty dashboard list and `workspace focus add` of a
+  same commands repair it, so `session flag on` into an empty dashboard and `workspace focus add` of a
   populated workspace while the marked set holds only empty ones both move the selection despite widening —
   provided something was selected at all; a window restored with no selection stays unselected.
   `session flag clear` never does (it empties the list), and neither does `session new --no-select`, so
@@ -418,7 +414,7 @@ buys nothing. A caller with no tree uses `version`.
 
 - `workspace arrange tiles|strip|default [--target] [--window W]` — lay a workspace out as tiles sharing the window,
   or as a strip of columns that keep their widths and scroll (a session leaving never widens the others); `default`
-  takes Settings ▸ General ▸ Layout as it is now, which otherwise sets only new workspaces. Read back as the
+  takes Settings ▸ Board ▸ Layout as it is now, which otherwise sets only new workspaces. Read back as the
   workspace node's `arrangement`.
 - `session width quarter|third|half|two-thirds|full|next|auto|SHARE [--target] [--window W]` — a session's column
   width in a strip, as a share of the terminal width, a docked tile included (0.15 to 1; `next` steps up through the presets; `auto` clears
@@ -453,7 +449,7 @@ buys nothing. A caller with no tree uses `version`.
   reorders it, as dragging a card onto another card does on the board.
 - `board [show|hide|toggle] [--window W]` — open or close the board of the workspace on screen, in place of the
   tiles beside the selected task or over them (Settings ▸ Board); read back as `panels.boardShown`.
-  ⌃⌘B and View ▸ Board do the same.
+  ⌃⌘B and Navigate ▸ Board do the same.
 - Moving a session to another workspace (`session move`, the sidebar, `window take`) keeps its column where the new
   board has one of the same id or title, else puts it in the first column, and drops it without a board; follow
   with `session stage` to choose.
@@ -774,7 +770,8 @@ error keeps those names for compatibility.
   commands (Settings ▸ Agents, listed by `agent list` with their `prompt` and `shortcut`): its line and Return into the
   focused pane, or a new tile beside it when an agent already runs there; a command with no command line sends its
   prompt to the running agent (refused while it asks a question). `--input` answers its `{ask:LABEL}` fields
-  (`{ask:LABEL=default}` needs none); a missing one is an error naming it.
+  (`{ask:LABEL=default}` needs none); a missing one is an error naming it. With no command of that name, a known agent's
+  name or program (`codex`, `agy`, `dsh`) starts it plainly.
 - `session continue-as <name> [--pane P] [--target] [--window W]` — (needs a license) end the agent in the pane and type the named
   agent command resuming its conversation (`--resume ID`, Codex `resume ID`): the same conversation on another
   subscription, in the git worktree it was working in while that exists. A Claude Code conversation with no message yet starts afresh under the command instead, which
@@ -960,13 +957,13 @@ error keeps those names for compatibility.
 - `automation list | show ID [--format yaml|json] | import FILE|- [--replace] | export ID [-o FILE] | delete ID | enable ID |
   disable ID | run ID | runs ID | reload | schema` — automations, files `<config>/automations/ID.yaml` (`.yml` and `.json` load too).
   `list` gives `result.automations` (`id`, `name`, `enabled`, `trigger`, `nodes`, `file`, `lastRun`, `lastOutcome`,
-  `paused`) and `result.automationProblems` (`file`, `problems` with `node`, `message`); `show`/`export` return the
+  `paused`, `warnings` with `node`, `message`: placeholders that are always empty) and `result.automationProblems` (`file`, `problems` with `node`, `message`); `show`/`export` return the
   document as `result.text`; `import` checks it (all problems come back in one error), refuses an id already taken
-  without `--replace`, and keeps the text as written; `enable`/`disable` edit the `enabled` line in place; `run` runs
+  without `--replace`, keeps the text as written, and answers with the `list` row, so read its `warnings`: the file is saved, but a condition on such a field never holds; `enable`/`disable` edit the `enabled` line in place; `run` runs
   it now whatever its trigger and returns `result.automationRuns[0]`; `runs` the last 20 since launch, oldest first
   (`trigger`, `events`, `started`, `finished`, `ok`, `error`, `steps` of `node`/`outcome`/`detail`, `unresolved`); `reload` re-reads
   the folder (a hand-edited file needs it; the app also reads it at launch); `schema` gives `result.automationSchema` (node types
-  with fields and ports, event kinds, commands a `control` node may run, condition operators). The tile editor is the bundled
+  with fields and ports, event kinds, commands a `control` node may run, condition operators, `eventFields`, `payloadFields`, `sessionFields`, `statuses`). The tile editor is the bundled
   `automations` plugin: `session new --canvas automations/editor`, or File > Automations.
   Document: `version: 1`, `id` (`[a-z0-9-]`), `name`, `enabled`, `nodes`, `edges` (`{from, to, port}`; an `if`'s
   need `port: "true"` or `"false"`), no cycles. Node `id`, `type`, optional `name` and `position: [x, y]` (the editor's),
@@ -978,7 +975,11 @@ error keeps those names for compatibility.
   `{{path}}` over `event`, `session` (`id`, `name`, `workspace`, `workspaceId`, `stage`, `status`, `cwd`, `labels.SOURCE`),
   `steps.NODE.output` and `.status` (a shell's exit code; a control's `ok` or `error`) and `automation.id`; an
   argument that is one `{{path}}` keeps the value's type; an unknown path reads empty and shows in `unresolved`; shell
-  values are single-quoted, so a placeholder inside quotes is refused. A failed control command stops that session's branch; a non-zero shell exit marks the run
+  values are single-quoted, so a placeholder inside quotes is refused.
+  `event` holds `kind`, `window`, `workspace`, `session` (ids) and `payload`, where the event's own data is: an agent's status is
+  `{{event.payload.status}}` (`idle`, `active`, `blocked`, `completed`; `previous` is the one before), never `{{event.status}}`; a label's change is
+  `payload.source`, `.text`, `.previous`; a notification's `payload.title`, `.body`. `session` is there only after a `sessions` node.
+  A failed control command stops that session's branch; a non-zero shell exit marks the run
   and the flow goes on. One run at a time per automation: events arriving meanwhile wait and go to the next run
   together (`event` is the latest); more than 20 event-triggered starts in a minute pauses it (`paused`; `enable ID on` or a re-import clears it); 10,000 node steps per run at most. `session.stage` takes its stage in `args.mode`; unknown `args` keys are refused at load.
   An automation runs shell lines and control commands as the user: treat an imported one like an installed plugin.
@@ -1028,7 +1029,7 @@ error keeps those names for compatibility.
   the page writes `{{key:NAME}}` in an address, header or body and never sees the value. `new` also writes `volkterm.d.ts`, the types of all this,
   and `jsconfig.json`, so an editor or `npx -p typescript tsc -p jsconfig.json` checks the JavaScript.
   With `sessions`: `volkterm.sessions.list()` → `[{id, name, folder, workspace, workspaceName, status}]` (terminals only, never their text),
-  `.agents()` the agent commands' names, `.select(id)`, and `.start({name, folder, agent, message})` → id, a new terminal in the app's workspace with
+  `.agents()` the agent commands' names, `.programs()` → `[{id, name, command, installed}]` the agents VolkTerm knows (`agent` takes their `name` too), `.select(id)`, and `.start({name, folder, agent, message})` → id, a new terminal in the app's workspace with
   that agent and first message once the person agrees to them.
   `"background": "background.html"` with `"jobs": {"check": {"every": "30m"}, "digest": {"at": "09:00"}}` (`m`, `h` or `d`, 5m at least) works without a
   tile while VolkTerm runs, once the app has been opened: for each run VolkTerm opens that page out of sight, `volkterm.onJob(async (name) => …)` in it
@@ -1062,7 +1063,9 @@ error keeps those names for compatibility.
   `"folders": {"project": {"title": "Project", "access": "write"}}` reaches one the person chooses, for each workspace: `volkterm.folder("project")` has the same calls and `.ask()` (the system's dialog, from a tile only),
   `.path()`, `.forget()`. `access` is `read` unless said. `"path": "~/.claude/skills"` names a folder outright, shown before the install; `"links": true` follows links in it that lead elsewhere, as skills often are.
   The home folder, a disk and VolkTerm's own folders are never given. To run a skill, start the agent on it in a command (`["claude", "-p", "/{{skill}} {{task}}"]`) or in a terminal with `volkterm.sessions.start`.
-  With `notifications`: `volkterm.notify({title, body})`, 20 an hour, a click opens the app. `volkterm.badge(count)` puts a number on the app's icon, 0 takes it off; a page off screen has `document.hidden`. With `agent`:
+  With `notifications`: `volkterm.notify({title, body})`, 20 an hour, a click opens the app;
+  `volkterm.remind(id, {at, title, body})` shows one at `at` (milliseconds, 7 days ahead at most) though the tile is closed, unless VolkTerm quit;
+  the same `id` replaces it and `null` takes it back. `volkterm.badge(count)` puts a number on the app's icon, 0 takes it off; a page off screen has `document.hidden`. With `agent`:
   `volkterm.agent.ask(prompt, {fields: {score: "number", why: "string"}, model, agent})` → those fields (`string`, `number`, `boolean`, `list`) from the
   person's Claude Code without any tools, `haiku` unless `model` says otherwise, one at a time, on their subscription; `.agent.list()` names who can answer.
   `<script type="module" src="main.ts">` (`.ts`, `.tsx`, `.jsx`) runs as it is, and with a `package.json` in the folder so do npm imports from its
@@ -1075,7 +1078,7 @@ error keeps those names for compatibility.
   workspace, development}) => …)`; `volkterm.onMessage(handler)` for `canvas send`. All calls are promises. SQLite with FTS5; a bound
   `Uint8Array` is not taken, pass `{"$blob": BASE64}`. No ATTACH or own BEGIN; 10 s a statement, 16 MB a result, 1 GB a database.
 - `phone disconnect ID [--revoke]` — close a paired phone's connections (ID is a unique prefix); `--revoke`
-  also unpairs it. Pairing itself is GUI-only: VolkTerm ▸ Pair Phone… (Settings ▸ Phones) shows a QR code that changes every 30 seconds,
+  also unpairs it. Pairing itself is GUI-only: VolkTerm ▸ Pair Phone… (Settings ▸ Remote Control) shows a QR code that changes every 30 seconds,
   and the phone is paired once allowed there, with the six digits it shows.
 - `license` — the account, plan and lease this Mac holds (`result.license`: `signedIn`, `tier` anonymous|free|paid,
   `email`, `device`, `plan`, `planName`, `state`, `entitlements`, `trial`, `leaseExpires`, `licenseExpires` in Unix
@@ -1443,7 +1446,8 @@ conversation.
 
 ## note
 
-Sticky notes on a session's terminal, as in Stickies: plain text whose `[ ]` / `- [ ]` lines are to-do items. The user
+Sticky notes on a session's terminal, as in Stickies: plain text whose `[ ]` / `- [ ]` lines are to-do items, each
+with the lines under it up to a blank one. The user
 sees them over the tile, moves, resizes, recolors and ticks them by hand, and from the phone apps; these do the same.
 
 - `note add [TEXT|-] [--color C] [--position X,Y] [--width W] [--height H] [--target S]` — stick a note; prints its id.
@@ -1543,7 +1547,7 @@ session lists no overlay surface and `surface:<session-id>:overlay` is refused w
 available`, the same answer an empty slot gives.
 
 `volktermctl zoom-width [COLUMNS]` — read (no argument) or set the reading width terminal zoom centers a
-surface at: 40-400 columns (120 by default), or 0 for the whole window. Persisted as the Settings ▸ Appearance ▸ Zoom width
+surface at: 40-400 columns (120 by default), or 0 for the whole window. Persisted as the Settings ▸ Appearance ▸ Reading width
 value; prints `N columns` or `full window`, and `--json` carries it as `result.width` (0 = whole window).
 
 `show` is idempotent; `hide` exits zoom and is idempotent too (when an explicit id is provided, it
@@ -1582,22 +1586,27 @@ workspaces; the dashboard is a system workspace that holds none itself.
 - `volktermctl dashboard hide [--window W]` — back to the selected session's workspace.
 - `volktermctl dashboard toggle [--window W]` — flip.
 - `volktermctl dashboard add|remove [--target] [--window W]` — put a session on it or take it off, on screen or not.
-- `volktermctl dashboard clear [--window W]` — take every session off.
+- `volktermctl dashboard clear [--window W]` — take every session off, which closes it.
+- `volktermctl dashboard arrange tiles|strip|default [--window W]` — how it stands, on screen or not, whatever its sessions' workspaces
+  use. It starts as the workspace its first sessions came from (the one in use, of several), and `default` goes back to that.
 
 `add`, `remove` and `clear` are `session.flag` `on`, `off` and `clear`; `show` without ids and `hide` are `sidebar mode flagged`
-and `tree`. While it is shown the sidebar lists its sessions only, and `session go` and Ctrl-Tab step through them.
+and `tree`. While anything is on it, a **Dashboard** row leads the sidebar with its sessions under it, above the workspaces; taking the last one
+off closes it. While it is shown, `session go` and Ctrl-Tab step through them.
 
 Its tiles are the sessions' own terminals, canvases, browsers and editors: they take input, and a split session shows both its panes in one
 tile. They start as an even grid. `tile split`, `tile move`, `tile even` and dragging arrange the dashboard's own layout while it is shown and
 never the workspaces'. A session created while it is shown joins it. A tile's × takes the session off the dashboard;
 Close Session closes the session. An explicit select of a session that is not on it leaves the dashboard.
+In a strip each session has the column width it has in its workspace (`session width`).
 A terminal has one size, so showing and hiding the dashboard resizes its terminals and a full-screen program may redraw.
-A board and the strip belong to a workspace and do not show on it.
+A board belongs to a workspace and does not show on it.
 
-Per window and persisted, the layout too. Read back: `dashboardShown` and `dashboardMembers` on the tree's top level,
+Per window and persisted, the layout too. Read back: `dashboardShown`, `dashboardMembers` and `dashboardArrangement` on the tree's top level,
 `flagged` on the session node. GUI: **⌘⇧G** (the `dashboard` built-in action; the older `toggle_flagged_view` in a keymap
 means the same), the title bar's grid button, **Navigate ▸ Show Dashboard**, the palette, a session row's
-**Add to Dashboard**, and the picker in the sidebar's footer while it is shown.
+**Add to Dashboard**, a session dragged onto the Dashboard row, and that row's click and menu (**Choose Sessions…**, **Arrange As**,
+**Close Workspace**).
 
 An unknown mode, or ids with anything but `show`, is an error.
 
@@ -1776,15 +1785,6 @@ frontmost window. `toggle` is the default; idempotent; an unknown mode is an err
 Persisted per-window. While it is `flagged`, `session go` navigation (and the Ctrl-Tab MRU switcher) is scoped to the
 dashboard's sessions; back in `tree` it spans the marked workspaces' sessions (while the focus filter is applied) or all.
 
-`volktermctl sidebar flagged-layout [flat|tree|toggle]` — pick how the sidebar lists the dashboard's sessions.
-`flat` is one list labeled `session : workspace`; `tree` nests them under their workspace
-rows and leaves out workspaces holding none. `toggle` is the default; an unknown layout is an error.
-APP-WIDE, the same setting as Settings ▸ General ▸ Dashboard list in the sidebar: no `--window`, no open window
-needed, and every window's dashboard list follows at once. Setting it never enters flagged mode and never
-moves the selection. Returns the resulting layout in `result.text`; read back as the tree's top-level
-`sidebarFlaggedLayout`, reported under the ordinary tree too. The tree layout shares each workspace's
-collapse state with the ordinary tree, ignores the focus filter, and keeps `workspace go` unavailable.
-
 `volktermctl sidebar board-layout [list|stages|toggle]` — pick how the ordinary tree lists a board workspace's
 sessions: `list` as they are, a waiting one named after its column; `stages` under a row per column (an empty one too), those off the
 tiles folded until opened (`workspace expand --stage`, or by selecting one of their sessions). `toggle` is the
@@ -1794,14 +1794,13 @@ default. APP-WIDE, the same setting as Settings ▸ Board ▸ Sessions in the si
 `volktermctl sidebar expand [--window W]` — expand every workspace row in a window's sidebar tree.
 Defaults to the frontmost window; `--window` (id / prefix / `active`) targets any OPEN window, so a
 script can expand a background window's tree. Idempotent (a clean no-op when all are already expanded);
-a graceful no-op under the flat dashboard list (no workspace rows). In either tree layout it applies to
-all workspaces, including those the view omits. A named-but-closed window errors, and `no open
+it applies to all workspaces, including those the filter hides. A named-but-closed window errors, and `no open
 window` when none is open. The GUI half (frontmost only) is View ▸ Expand Workspaces and the ⌃⇧P palette
 "Expand Workspaces".
 
 `volktermctl sidebar collapse [--window W]` — collapse every workspace EXCEPT the current one (the same
 resolution as `--target active`), which stays expanded and is scrolled into view. Same `--window`
-selector and defaults as `expand`. Idempotent; a graceful no-op under the flat dashboard list; a named-but-closed
+selector and defaults as `expand`. Idempotent; a named-but-closed
 window errors, and `no open window` when none is open. The GUI half (frontmost only) is View ▸ Collapse
 Workspaces and the ⌃⇧P palette "Collapse Workspaces".
 
@@ -1995,7 +1994,7 @@ Built-in action names for `map` include: `new_window`, `new_workspace`, `new_ses
 `session_palette`, `command_palette`, `custom_command_palette`, `dashboard`, `show_apps`, `toggle_board`, `show_history`, `toggle_strip`,
 `cycle_column_width`, and the navigation actions (`previous_session`, `next_session`,
 `first_session`, `last_session`, `previous_attention_session`, `next_attention_session`,
-`previous_window`, `next_window`, `focus_left_pane`, `focus_right_pane`, `select_theme`), and `quit` (Windows and Linux
+`previous_window`, `next_window`, `focus_left_pane`, `focus_right_pane`, `select_theme`, `browse_themes`), and `quit` (Windows and Linux
 only, no default: the Mac has ⌘Q; it asks the same confirmation). Editing the keymap from a terminal: open
 `keymap.conf` in `$EDITOR`, then `volktermctl keymap reload`.
 
@@ -2083,7 +2082,20 @@ the theme list; returns `result.theme`, the stored name. It does not apply it: f
 `result.sync` with `result.light`/`result.dark` (the per-appearance themes). While syncing,
 `result.theme` is absent — the state rides the three sync fields. Human output prints one name per
 line with a leading "default ghostty" row, the active one(s) marked `* `; when syncing, a header notes
-the light/dark pair and both sides are marked.
+the light/dark pair and both sides are marked. `result.favoriteThemes` holds the starred names.
+
+`volktermctl theme list [WORDS] [--dark|--light] [--family NAME] [--tint T] [--style S] [--near #RRGGBB]
+[--favorites] [--imported] [--details]` — the themes a filter leaves, as the theme browser finds them: words match the
+name, family and look; `--tint` (the background) is `neutral`, `black`, `white`, `warm`, `green`, `blue` or `purple`, and
+`--style` is `pastel`, `vivid`, `muted`, `mono`, `high-contrast`, `soft-contrast`, `retro`, `neon`, `colorblind` or `iterm2`,
+each repeatable. `--near` sorts the closest first. Any filter, or `--details` alone, adds `result.themeCards`: `name`, `dark`,
+`tint`, `styles`, `families`, `imported` and `colors` (`background`, `foreground`, `cursor`, `palette` of 16).
+
+`volktermctl theme favorite NAME [on|off|toggle]` — star a theme or take the star off (default `toggle`); returns
+`result.favoriteThemes`. An unknown name is refused, though a star left on a theme that is gone can still go `off`.
+
+`volktermctl theme browse [show|hide]` — open the theme browser (View ▸ Browse Themes…), every theme as a preview card with
+search, filters and favorites, or close it. Nothing reads the window's state back.
 
 `volktermctl theme set [name]` — set and persist the terminal theme app-wide (the same change as Settings
 ▸ Appearance), per slot:

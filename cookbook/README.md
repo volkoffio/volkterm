@@ -65,6 +65,7 @@ its *needs* column, so searching this page for `claude` or `kiro` finds those di
 | [remote-session-picker](remote-session-picker/) | pick a session running on another Mac and attach it here | 0.26.0, jq |
 | [same-dir](same-dir/) | sync working directory to target split pane | 0.10.0, jq, zsh |
 | [sqlite-browser](sqlite-browser/) | pick one of the repo's SQLite databases and browse it in an overlay | 0.22.0, python3, tabiew |
+| [zsh-plugin](zsh-plugin/) | Tab completion for volktermctl, a status when a long command finishes, and short commands from the prompt | 1.5.22, zsh, jq, fzf |
 
 Most recipes need `volktermctl` on your PATH; **Help ▸ Install Command Line Tool…** puts it there. Three of the four session-resume recipes are shell functions that read the environment volkterm gives a session and never call the CLI; the Kimi one is a lifecycle hook that pins its tab's restore command through `volktermctl`. Some recipes also need `jq`, `fzf`, or a particular shell, and each recipe's *Requirements* section says which, along with the minimum volkterm version it needs. Recipes are snapshots rather than a maintained surface: the control API grows by addition, so they rarely break, and one that does gets fixed when it is reported.
 
