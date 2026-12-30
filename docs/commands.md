@@ -377,8 +377,8 @@ buys nothing. A caller with no tree uses `version`.
   `workspaceFilter == true` with nothing marked cannot occur, so an applied filter always has at least one
   visible member (the full predicate, including the sidebar-mode term, is on the `focused` field above).
   Read it
-  back from the tree top-level `workspaceFilter`. The GUI half is the sidebar's bottom-bar grid button
-  (filled while applied, disabled with nothing marked), View ▸ Toggle Workspace Filter, the ⌃⇧P palette
+  back from the tree top-level `workspaceFilter`. The GUI half is the sidebar's bottom-bar filter button
+  (filled while applied, absent with nothing marked), View ▸ Toggle Workspace Filter, the ⌃⇧P palette
   entry, and the `toggle_workspace_filter` keymap action.
 - `workspace collapse [--target] [--window W]` — collapse ONE workspace's subtree in the sidebar tree
   (hide its sessions); returns the workspace id. The per-workspace counterpart of `sidebar collapse`
@@ -1587,6 +1587,9 @@ workspaces; the dashboard is a system workspace that holds none itself.
 - `volktermctl dashboard toggle [--window W]` — flip.
 - `volktermctl dashboard add|remove [--target] [--window W]` — put a session on it or take it off, on screen or not.
 - `volktermctl dashboard clear [--window W]` — take every session off, which closes it.
+- `volktermctl dashboard move [--target] (--to up|down|top|bottom | --after S | --before S) [--window W]` — a session's place among
+  its rows and tiles, on screen or not; the workspaces keep their own order. The tiles keep their shape and sizes, and the
+  sessions move through them. Read back: `dashboardMembers`.
 - `volktermctl dashboard arrange tiles|strip|default [--window W]` — how it stands, on screen or not, whatever its sessions' workspaces
   use. It starts as the workspace its first sessions came from (the one in use, of several), and `default` goes back to that.
 
@@ -1605,7 +1608,7 @@ A board belongs to a workspace and does not show on it.
 Per window and persisted, the layout too. Read back: `dashboardShown`, `dashboardMembers` and `dashboardArrangement` on the tree's top level,
 `flagged` on the session node. GUI: **⌘⇧G** (the `dashboard` built-in action; the older `toggle_flagged_view` in a keymap
 means the same), the title bar's grid button, **Navigate ▸ Show Dashboard**, the palette, a session row's
-**Add to Dashboard**, a session dragged onto the Dashboard row, and that row's click and menu (**Choose Sessions…**, **Arrange As**,
+**Add to Dashboard**, a session dragged onto the Dashboard row or among the rows under it, those rows dragged to change places, and that row's click and menu (**Choose Sessions…**, **Arrange As**,
 **Close Workspace**).
 
 An unknown mode, or ids with anything but `show`, is an error.
