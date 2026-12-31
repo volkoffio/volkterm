@@ -766,12 +766,13 @@ error keeps those names for compatibility.
   read from its rollout, account `codex` when unnamed), both with their subscription's windows for the limits, taking the
   account from `VOLKTERM_LAUNCHER`, which an agent command from Settings ▸ Agents is typed with; an idle status clears it. Read back `agent` (`model`,
   `contextPercent`, `account`) on the session node; not persisted.
-- `session launch <name> [--prompt TEXT] [--input LABEL=VALUE …] [--target] [--window W]` — run one of the user's agent
+- `session launch <name> [--prompt TEXT] [--model M] [--resume ID] [--input LABEL=VALUE …] [--target] [--window W]` — run one of the user's agent
   commands (Settings ▸ Agents, listed by `agent list` with their `prompt` and `shortcut`): its line and Return into the
   focused pane, or a new tile beside it when an agent already runs there; a command with no command line sends its
   prompt to the running agent (refused while it asks a question). `--input` answers its `{ask:LABEL}` fields
   (`{ask:LABEL=default}` needs none); a missing one is an error naming it. With no command of that name, a known agent's
-  name or program (`codex`, `agy`, `dsh`) starts it plainly.
+  name or program (`codex`, `agy`, `dsh`) starts it plainly. `--model` replaces the command's own model for this launch;
+  `--resume` carries on a conversation by its id, `result.conversationSource.id` of `session conversation --json`.
 - `session continue-as <name> [--pane P] [--target] [--window W]` — (needs a license) end the agent in the pane and type the named
   agent command resuming its conversation (`--resume ID`, Codex `resume ID`): the same conversation on another
   subscription, in the git worktree it was working in while that exists. A Claude Code conversation with no message yet starts afresh under the command instead, which
@@ -1001,24 +1002,30 @@ error keeps those names for compatibility.
   (`90s`, `30m`, `2h`), `attempts` (not with `once`). Templates: `{{inputs.X}}`, `{{steps.ID.FIELD}}`, `{{steps.ID.text}}`,
   `{{steps.APPROVAL.ID.FIELD}}` after edits, `{{run.id}}`, `{{run.folder}}`; unquoted in shell.
 - `app list | open ID [--workspace W] [--new] [--no-select] | new FOLDER (--id ID [--typescript] | --site URL) [--name N] [--author A] | check FOLDER | dev FOLDER |
-  install FOLDER|URL | update [ID] [--check] | services ID [start|stop|restart|log|watch] [--workspace W] |
+  catalog [WORDS…] | install ID|FOLDER|URL | update [ID] [--check] | rename ID [NAME] | query ID SQL… [--params JSON] [--database D] [--workspace W] | agents ID off|read|write |
+  backups ID [--make] | restore ID [BACKUP] | services ID [start|stop|restart|log|watch] [--workspace W] |
   commands ID [--output RUN | --stop RUN] | folder ID NAME [PATH | --forget] [--workspace W] | remove ID [--with-data] | run ID JOB [--workspace W] | background ID on|off |
   call APP/ACTION [--input NAME=VALUE]… [--input-json JSON] [--workspace W] | uses APP OTHER on|off |
   panel [show|hide|toggle] | place ID [--workspace W | --group G | --everywhere] [--off] | notifications ID on|off |
   data export ID FOLDER | data import ID FOLDER | data copy ID --to W [--workspace W] | make URL [--name N] [--workspace W]` — mini-apps: a page in a tile with a database of its own. `list` gives `result.apps` (`id`, `name`,
-  `version`, `author`, `description`, `trust` system|local|development, `permissions`, `folder`, `sessions`, `jobs` with `name`, `schedule`, `workspace`, `running`, `last`, `next` and `error`, `jobsOff`, `workspaces`, `groups`, `everywhere`, `badges` by workspace, `notificationsOff`, `actions` with `name`, `title`, `input`, `output` and `confirm`, `uses`, `source` with `repository`, `path`, `ref` and `commit`, `services`, `commands` with `name`, `title`, `runs` and `confirm`, `commandRuns` with `id`, `command`, `workspace`, `started`, `status` and `stopped`, `folders` with `name`, `title`, `access` and `paths` by workspace) and `result.appProblems`; `open`
+  `version`, `author`, `description`, `trust` system|local|development, `permissions`, `folder`, `sessions`, `jobs` with `name`, `schedule`, `workspace`, `running`, `last`, `next` and `error`, `jobsOff`, `workspaces`, `groups`, `everywhere`, `badges` by workspace, `notificationsOff`, `actions` with `name`, `title`, `input`, `output` and `confirm`, `uses`, `source` with `repository`, `path`, `ref`, `commit` and `catalog`, `update` a newer version waiting, `ownName` the author's name of a renamed one, `databases`, `guide` the file on them for agents, `agents` read|write, `services`, `commands` with `name`, `title`, `runs` and `confirm`, `commandRuns` with `id`, `command`, `workspace`, `started`, `status` and `stopped`, `folders` with `name`, `title`, `access` and `paths` by workspace) and `result.appProblems`; `open`
   gives `result.id`. `new` and `check` need no running app. `dev` runs the folder it is written in and reloads the tile on each save.
   `call` has an app do an action in a page nobody sees and gives `result.answer` (printed as JSON): read `actions` first for what it takes.
   `panel` alone answers `shown` or `hidden`; `place --off` closes the app's tile there and stops its jobs, its data stays. `data export` writes `.db` files
   without keys; `import` and `copy` keep what they replaced in `replaced/`. `make` turns a web site into an app.
+  `catalog` lists the reviewed apps of github.com/volkoffio/volkterm-apps in `result.catalog` (`id`, `name`, `version`, `author`, `description`, `source`, `installed`, `needs`);
+  `install ID` takes one at the commit read there, and `update` follows the catalog. `rename` gives an app the person's own name, without NAME its author's again.
+  `query` reads or changes the app's SQLite data (`result.answer`: per statement its rows, or `{changes, lastId}`; all or nothing). Prefer an action of the app where one does it. Put values into
+  `--params`, read `SELECT sql FROM sqlite_master` and the app's `guide` first, and never change its tables. The person is asked before the first reading and the first change; `agents` sets that answer.
+  `backups` lists the copies VolkTerm made of the app and its data in all workspaces (before each new version, and hourly before agents' changes; three of each `reason`), `restore` brings one back and keeps what was there. Restore only when asked.
   `install https://github.com/OWNER/NAME[/tree/BRANCH/FOLDER]` shows the person whose app it is and what it may do, pins the commit, and works only
-  after they trust it; `update` brings it to the branch's newest commit (`--check` only tells) and asks again when what it may do or its author
+  after they trust it; `update` brings it to the newest commit that touched the app's folder (`--check` only tells) and asks again when what it may do or its author
   changed. VolkTerm turns off apps found harmful; `list` then has the reason in `appProblems`.
   From a command the person is asked before `install`, `import`, `copy`, `make`, `folder` with a path, the first `dev` of an app with `services`, `commands` or `folders`, and the `remove` of an installed app or of data. In `tree` its session has `canvas` `{"plugin":"app","canvas":ID}`;
   `canvas send` and `canvas reload` work on it, and `session new --canvas app/ID` makes another.
   `app.json`: `id` (reverse domain, lowercase, `com.volkoffio.` is VolkTerm's), `name`, `version`, `author` `{name, url}`, `description`, `icon`
-  (a PNG), all required; `page` (`index.html`), `symbol`, `data` `{DATABASE: "workspace"|"global"}` (workspace unless said),
-  `permissions` `{"links": true, "network": ["api.example.com", "*.example.org"], "sessions": true, "notifications": true, "agent": true}`, `keys` `{NAME: {"title": …, "host": SITE}}`
+  (a PNG), all required; `volkterm` the oldest VolkTerm it runs in, such as `1.5.43`, `guide` a `.md` in the folder that tells agents what its data means, `page` (`index.html`), `symbol`, `data` `{DATABASE: "workspace"|"global"}` (workspace unless said),
+  `permissions` `{"links": true, "network": ["api.example.com", "*.example.org"], "sessions": true, "conversations": true, "notifications": true, "agent": true}`, `keys` `{NAME: {"title": …, "host": SITE}}`
   (secrets for a site of `network`, or a list of them). `name` and `description` are a text or `{"en": …, "ru": …}`.
   `site` (an https address) in place of `page`, `permissions`, `keys` and `data` makes the app a web site: `app open` shows it in a browser tile whose
   sign-in the app keeps, one for all workspaces unless `"data": {"site": "workspace"}` (a plain web tile where browser accounts are not licensed).
@@ -1029,15 +1036,16 @@ error keeps those names for compatibility.
   the page writes `{{key:NAME}}` in an address, header or body and never sees the value. `new` also writes `volkterm.d.ts`, the types of all this,
   and `jsconfig.json`, so an editor or `npx -p typescript tsc -p jsconfig.json` checks the JavaScript.
   With `sessions`: `volkterm.sessions.list()` → `[{id, name, folder, workspace, workspaceName, status}]` (terminals only, never their text),
-  `.agents()` the agent commands' names, `.programs()` → `[{id, name, command, installed}]` the agents VolkTerm knows (`agent` takes their `name` too), `.select(id)`, and `.start({name, folder, agent, message})` → id, a new terminal in the app's workspace with
-  that agent and first message once the person agrees to them.
+  `.agents()` the agent commands' names, `.programs()` → `[{id, name, command, installed}]` the agents VolkTerm knows (`agent` takes their `name` too), `.models(agent)` → `[{id, name}]` what `model` can be, `.select(id)`, and `.start({name, folder, agent, model, message, resume})` → id, a new terminal in the app's workspace with
+  that agent and first message once the person agrees to them; `resume` is the id of a terminal this app opened, closed or not, whose conversation (Claude Code, Codex) goes on in its folder.
+  With `conversations` too: `.conversation(id, {limit, after})` → `{agent, model, modelID, contextPercent, folder, started, open, resumable, messages: [{id, role, text, time}]}` of such a terminal, without tool output.
   `"background": "background.html"` with `"jobs": {"check": {"every": "30m"}, "digest": {"at": "09:00"}}` (`m`, `h` or `d`, 5m at least) works without a
   tile while VolkTerm runs, once the app has been opened: for each run VolkTerm opens that page out of sight, `volkterm.onJob(async (name) => …)` in it
   does the job, and the page closes when that settles, 10 minutes at most. What was missed runs once at the next start. A job works in each workspace the
   app was used in, or once for all when `data.main` (or, without it, `data.store`) is `global`. In a tile `volkterm.jobs.run(name)`, `.list()` and
   `volkterm.onJobEnd(({name, error}) => …)`. `app run` does one now; `app background ID off` stops the schedule, as the tile's ••• menu does.
   `"actions": {"draft": {"title": "Write a draft", "input": {"topic": "string", "words": "number?"}, "output": {"text": "string"}}}` (types `string`,
-  `number`, `boolean`, `list`; `?` may be left out) offers work to other apps, pipelines and `app call`; the background page does it in
+  `number`, `boolean`, `list`, whose items may be objects; `?` may be left out) offers work to other apps, pipelines and `app call`; the background page does it in
   `volkterm.onAction(async (name, input, {from}) => ({text}))`, 10 minutes at most besides its commands, with the app's own rights and data. `"confirm": true` asks the person about
   each call that is not theirs: use it for what sends, publishes or deletes. An app names what it calls in `"uses": ["com.example.writer/draft"]` and calls
   `await volkterm.call("com.example.writer/draft", {topic})` → the fields; the person allows each pair of apps once, from a tile (`app uses A B off` takes it
@@ -1075,7 +1083,7 @@ error keeps those names for compatibility.
   `volkterm.db` `.query(sql, params)` → rows, `.run(sql, params)` → `{changes, lastId}`, `.batch([[sql, params], …])` (whole or not at all),
   `.migrate([script, …])` (one script per version, first thing, append only); `volkterm.openDatabase(name)`; `volkterm.store`
   `.get(key) .set(key, value) .remove(key) .keys()`; `volkterm.open(url)` with `links`; `volkterm.onUpdate(({theme: {text, background}, language,
-  workspace, development}) => …)`; `volkterm.onMessage(handler)` for `canvas send`. All calls are promises. SQLite with FTS5; a bound
+  workspace, development}) => …)`; `volkterm.onDataChange(({database}) => …)` when an agent or a command wrote into its data; `volkterm.onMessage(handler)` for `canvas send`. All calls are promises. SQLite with FTS5; a bound
   `Uint8Array` is not taken, pass `{"$blob": BASE64}`. No ATTACH or own BEGIN; 10 s a statement, 16 MB a result, 1 GB a database.
 - `phone disconnect ID [--revoke]` — close a paired phone's connections (ID is a unique prefix); `--revoke`
   also unpairs it. Pairing itself is GUI-only: VolkTerm ▸ Pair Phone… (Settings ▸ Remote Control) shows a QR code that changes every 30 seconds,
@@ -1740,7 +1748,7 @@ while shown. Every subcommand answers with `assistant {visible, running, agent, 
 idle and unused time, across windows), `list_agents`, `start_agent`,
 `guide` (how to write a workflow, an automation, a pipeline, a plugin or an app), `save_automation`, `save_pipeline`, `read_plugin`, `save_plugin`, `read_app`, `save_app`. Commands that run a program, type into a session, close or
 delete something wait for the user's approval in a dialog; a few (events, attach plumbing, sign-in) are refused. Tokens are
-masked in answers. An agent inside a session should call `volktermctl` directly instead.
+masked in answers. `mcp --app ID [--workspace W]` serves one mini-app: a tool for each of its actions, and `data_schema`, `data_read`, `data_change`. An agent inside a session should call `volktermctl` directly instead.
 
 ## settings
 

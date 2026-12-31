@@ -130,7 +130,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 - **Apps.** Small programs in tiles of their own, each with an SQLite database. Two come with VolkTerm: Board for Jira and the New Year
   Tree. Write one in JavaScript or TypeScript (`volktermctl app new`), ask an agent for one, turn a web site into one, or install one
-  from GitHub. Before an app is installed you see the commands, folders and sites it asks for, and it gets nothing else.
+  from the [catalog](https://github.com/volkoffio/volkterm-apps) or any GitHub repository. Before an app is installed you see the commands, folders and sites it asks for, and it gets nothing else.
 - **Pipelines.** Longer work in steps: commands, agents and your approval before anything goes out. A run goes on after a restart.
 
 **Files**
