@@ -2,12 +2,20 @@
 
 **[Website](https://volkterm.volkoff.io)** · [Download](https://github.com/volkoffio/volkterm/releases/latest) · [Command reference](docs/commands.md) · [FAQ](docs/faq.md)
 
-VolkTerm is a native macOS terminal built on [Ghostty](https://ghostty.org)'s engine, for working with several coding
-agents at once: a workspace is a screen of terminal tiles, workspaces sit in groups, a file tree and a VS Code editor
-live beside the tiles, every agent comes back after a reboot exactly as it was started, and a phone app keeps you in
-the conversation away from the desk. It is a fork of [agterm](https://github.com/umputun/agterm) by
-[Umputun](https://github.com/umputun) and keeps its full control API: almost everything is scriptable through the
-`volktermctl` CLI.
+VolkTerm is a terminal for **macOS, Windows and Linux**, for working with several coding agents at once. A workspace is a
+screen of terminal tiles, workspaces sit in groups, and a file tree and a VS Code editor live beside the tiles. Every
+agent comes back after a reboot as it was started. Away from the desk, you answer your agents from an Android phone.
+
+Terminals run on [Ghostty](https://ghostty.org)'s engine. VolkTerm is a fork of
+[agterm](https://github.com/umputun/agterm) by [Umputun](https://github.com/umputun) and keeps its full control API:
+almost everything is scriptable through the `volktermctl` CLI.
+
+| | Runs on | Status |
+|---|---|---|
+| macOS | macOS 14 or later, Apple Silicon and Intel | released |
+| Windows | Intel/AMD | beta |
+| Linux | x86_64 and ARM64 | beta |
+| Android (Remote Control) | Android 7 or later | released |
 
 This repository holds the releases, the documentation and the issue tracker; the source is kept separately.
 
@@ -15,9 +23,27 @@ This repository holds the releases, the documentation and the issue tracker; the
 
 **[▶ Watch the tour with sound on YouTube (1:32)](https://youtu.be/zTVRAG1wM5c)**
 
+## What's new
+
+From the releases of December 2026 and January 2027; the full list is in the
+[changelog](https://github.com/volkoffio/volkterm/releases/latest/download/CHANGELOG.md).
+
+- **Remote Control on Android.** Your sessions as chats on the phone, paired by a QR code. [More](#remote-control)
+- **Assistant.** Say what you want instead of looking for the button; your own Claude Code or Codex does it.
+- **Apps and a catalog.** Small programs in tiles of their own: Board for Jira, Pomodoro, Local Models, Dictation and others.
+  Write your own or ask an agent for one.
+- **Pipelines.** Longer work in steps, with commands, agents and your approval before anything goes out.
+- **Dashboard.** The sessions you choose from every workspace, live on one screen.
+- **Editor tiles.** Write letters, specs and code beside the terminals, and send the text to an agent.
+- **Theme browser.** Every theme shown as a small terminal; put one on the app, a group, a workspace or a session.
+- **Live wallpapers** behind translucent tiles, free for everyone.
+- **Linux caught up with Windows**: browser tiles, wallpapers, plugins and web pages.
+
 ## Install
 
-Releases run on **Apple Silicon and Intel Macs with macOS 14 or later**.
+Every file is in the [latest release](https://github.com/volkoffio/volkterm/releases/latest).
+
+### macOS
 
 Homebrew:
 
@@ -29,7 +55,7 @@ brew install --cask volkterm
 
 The cask also puts `volktermctl` on your `PATH`.
 
-Direct download: take the latest `.dmg` from [Releases](https://github.com/volkoffio/volkterm/releases), open it and
+Direct download: open the `.dmg` and
 drag `volkterm.app` into `/Applications`. Releases are not notarized by Apple yet, so a downloaded copy is blocked on
 first launch. Clear the download flag once:
 
@@ -41,9 +67,27 @@ or open it from **System Settings ▸ Privacy & Security ▸ Open Anyway**. Home
 CLI on your `PATH` with **Help ▸ Install Command Line Tool…**; the same menu installs the agent status hooks and the
 agent skill.
 
-**Updates.** VolkTerm checks this repository once a day; when a newer release is out, an arrow appears in the title
-bar, and **Update** installs it in the background (through Homebrew for a cask install, from the release otherwise)
-and offers to restart. Live sessions keep running through the restart.
+### Windows (beta)
+
+Run `VolkTerm-<version>-windows-x64-setup.exe`. It installs for your user and asks for no administrator rights; the `.zip`
+holds the same files unpacked. The installer is not code-signed yet, so SmartScreen may say "Windows protected your PC":
+choose **More info**, then **Run anyway**. Windows on ARM has no files in the latest release; its notes say why.
+
+### Linux (beta)
+
+Take the `.AppImage` (make it executable and run it), the `.deb`, the `.rpm` or the `.tar.gz`, for x86_64 or ARM64. They need
+Vulkan, `libxkbcommon-x11`, fontconfig, freetype and WebKitGTK 4.1 from your distribution.
+
+### Android
+
+`VolkTerm-<version>-android.apk` is the phone side of [Remote Control](#remote-control): allow your browser to install
+apps, open the file, then scan the code from **Pair Phone…** on the computer.
+
+### Updates
+
+VolkTerm checks this repository once a day and shows an arrow in the title bar when a newer release is out. On macOS,
+with the Windows installer and with the AppImage, **Update** installs it and offers to restart; a `.deb`, `.rpm` or
+unpacked archive you replace yourself.
 
 If VolkTerm is useful to you, a star on this repository helps others find it.
 
@@ -88,6 +132,20 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 ## What it does
 
+The shortcuts here are the Mac's. Windows and Linux have most of the same features; they are in beta
+and may be a step behind.
+
+<a id="remote-control"></a>
+**Remote Control (Android)**
+
+- **Your sessions as chats.** Read what an agent did, answer by text or voice, send a picture, or ask a new question in a
+  new tile. The agent's own screen is there too, for its menus and slash commands.
+- **Know when you are needed.** Notifications from every paired computer, and the limits of each subscription.
+- **A direct connection.** The phone reaches the computer directly at home and through a relay elsewhere, encrypted from end
+  to end. You can run a relay of your own.
+- **Pairing at the computer.** Scan the QR code from **Pair Phone…**, compare six digits and allow the phone. Several
+  computers can stay connected at once, and a phone can be disconnected or revoked at any time.
+
 **Tiles and workspaces**
 
 - **Tiled workspaces.** A workspace is one screen and each of its sessions a tile, as in VS Code: split right or down
@@ -128,8 +186,8 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 **Apps and pipelines**
 
-- **Apps.** Small programs in tiles of their own, each with an SQLite database. Two come with VolkTerm: Board for Jira and the New Year
-  Tree. Write one in JavaScript or TypeScript (`volktermctl app new`), ask an agent for one, turn a web site into one, or install one
+- **Apps.** Small programs in tiles of their own, each with an SQLite database. VolkTerm comes with Board for Jira, the New
+  Year Tree, Pomodoro, Languages and others. Write one in JavaScript or TypeScript (`volktermctl app new`), ask an agent for one, turn a web site into one, or install one
   from the [catalog](https://github.com/volkoffio/volkterm-apps) or any GitHub repository. The catalog
   has Local Models (a model from Hugging Face on your own computer, also for Claude Code and Codex), Dictation (speech into a
   terminal, recognized on your computer) and SMM Radar. Before an app is installed you see the commands, folders and sites it asks for, and it gets nothing else.
@@ -147,32 +205,26 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 - **Agents come back after a reboot.** In Live sessions mode each pane's command line is replayed exactly as typed,
   with the agent's conversation resumed. Plain shells come back in their directory with their last screen.
-- **Sessions start in turn** after a restore: every pane gets its shell at once and its program when the Mac has room,
+- **Sessions start in turn** after a restore: every pane gets its shell at once and its program when the computer has room,
   so fifty agents coming back do not slow everything down.
-- **Checkpoints** of every window, workspace and session, exportable to another Mac.
-
-**Phone**
-
-- **VolkTerm Remote** for iPhone, iPad and Android: your sessions as chats, answered by text or voice, with the
-  agent's screen for its menus and slash commands, file links, splits, subscription limits and notifications. It
-  connects peer-to-peer (VolkTerm ▸ Pair Phone…), to several Macs at once. The Android app is the `.apk` in
-  [Releases](https://github.com/volkoffio/volkterm/releases/latest).
+- **Checkpoints** of every window, workspace and session, exportable to another computer.
 
 **Deluxe**
 
-- **Browser tiles**: one web account per tile on the system WebKit, or a headless Chrome for development that agents
-  drive with `volktermctl browser`, and Playwright's pages beside the agent that opened them.
-- **Calendar**: an agenda tile and meeting reminders from macOS Calendar.
-- **Wallpaper**: a plugin's page behind translucent tiles, per workspace or group, with its own brightness.
+- **Browser tiles**: one web account per tile, or a headless Chrome for development that agents
+  drive with `volktermctl browser`, and, on the Mac and Windows, Playwright's pages beside the agent
+  that opened them.
+- **Calendar** (macOS only): an agenda tile and meeting reminders from macOS Calendar.
 
 **Everything else**
 
 - **Plugins** add menu items, title-bar buttons and a sidebar widget from a folder of HTML and a manifest.
 - **Proxies** for VolkTerm's own connections and new shells, and per agent command.
 - **Interface** in English, Russian, German and Simplified Chinese.
-- **Themes**: 600 bundled, a browser with a preview of each and search by color, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
+- **Live wallpapers**: a plugin's page behind translucent tiles, for the app, a group, a workspace or a session.
+- **Themes**: hundreds bundled, a browser with a preview of each and search by color, iTerm2 and Ghostty theme import, translucency, per-session backgrounds and watermarks.
 - **Keymap and hooks**: rebind every action, bind shell lines to chords, run scripts on events.
-- **Remote sessions**: attach a live session running on another Mac over SSH.
+- **Remote sessions**: attach a live session running on another Mac or a Windows PC over SSH.
 
 ## Scripting volkterm
 
@@ -202,9 +254,9 @@ own layout, show you a report in an overlay or ask you a question in a dialog.
 ## Issues
 
 Found a bug or want something? [Open an issue](https://github.com/volkoffio/volkterm/issues/new/choose). For a bug,
-the VolkTerm version (VolkTerm ▸ About), your macOS version and the steps that show it help most.
+the VolkTerm version (About, or `volktermctl version`), your system and its version, and the steps that show it help most.
 If VolkTerm hangs, crashes or grows in memory, **Help ▸ Report a Problem…** writes a report to attach to an email
-to support@volkterm.volkoff.io: VolkTerm's own log, the crash and hang reports macOS keeps about it, and its settings
+to support@volkterm.volkoff.io: VolkTerm's own log, the crash and hang reports the system keeps about it, and its settings
 without secrets; nothing from your terminals.
 
 ## Credits
