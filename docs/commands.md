@@ -766,13 +766,15 @@ error keeps those names for compatibility.
   read from its rollout, account `codex` when unnamed), both with their subscription's windows for the limits, taking the
   account from `VOLKTERM_LAUNCHER`, which an agent command from Settings ▸ Agents is typed with; an idle status clears it. Read back `agent` (`model`,
   `contextPercent`, `account`) on the session node; not persisted.
-- `session launch <name> [--prompt TEXT] [--model M] [--resume ID] [--input LABEL=VALUE …] [--target] [--window W]` — run one of the user's agent
+- `session launch <name> [--prompt TEXT] [--model M] [--resume ID] [--server URL [--server-key K] [--context N]] [--input LABEL=VALUE …] [--target] [--window W]` — run one of the user's agent
   commands (Settings ▸ Agents, listed by `agent list` with their `prompt` and `shortcut`): its line and Return into the
   focused pane, or a new tile beside it when an agent already runs there; a command with no command line sends its
   prompt to the running agent (refused while it asks a question). `--input` answers its `{ask:LABEL}` fields
   (`{ask:LABEL=default}` needs none); a missing one is an error naming it. With no command of that name, a known agent's
   name or program (`codex`, `agy`, `dsh`) starts it plainly. `--model` replaces the command's own model for this launch;
   `--resume` carries on a conversation by its id, `result.conversationSource.id` of `session conversation --json`.
+  `--server http://127.0.0.1:PORT` (loopback only) has Claude Code or Codex talk to a model server on this computer, such as llama.cpp's, in place of the
+  subscription; `--model` is then required, `--context` says how many tokens the model holds.
 - `session continue-as <name> [--pane P] [--target] [--window W]` — (needs a license) end the agent in the pane and type the named
   agent command resuming its conversation (`--resume ID`, Codex `resume ID`): the same conversation on another
   subscription, in the git worktree it was working in while that exists. A Claude Code conversation with no message yet starts afresh under the command instead, which
@@ -1025,7 +1027,7 @@ error keeps those names for compatibility.
   `canvas send` and `canvas reload` work on it, and `session new --canvas app/ID` makes another.
   `app.json`: `id` (reverse domain, lowercase, `com.volkoffio.` is VolkTerm's), `name`, `version`, `author` `{name, url}`, `description`, `icon`
   (a PNG), all required; `volkterm` the oldest VolkTerm it runs in, such as `1.5.43`, `guide` a `.md` in the folder that tells agents what its data means, `page` (`index.html`), `symbol`, `data` `{DATABASE: "workspace"|"global"}` (workspace unless said),
-  `permissions` `{"links": true, "network": ["api.example.com", "*.example.org"], "sessions": true, "conversations": true, "notifications": true, "agent": true}`, `keys` `{NAME: {"title": …, "host": SITE}}`
+  `permissions` `{"links": true, "network": ["api.example.com", "*.example.org"], "sessions": true, "conversations": true, "typing": true, "microphone": true, "notifications": true, "agent": true}`, `keys` `{NAME: {"title": …, "host": SITE}}`
   (secrets for a site of `network`, or a list of them). `name` and `description` are a text or `{"en": …, "ru": …}`.
   `site` (an https address) in place of `page`, `permissions`, `keys` and `data` makes the app a web site: `app open` shows it in a browser tile whose
   sign-in the app keeps, one for all workspaces unless `"data": {"site": "workspace"}` (a plain web tile where browser accounts are not licensed).
@@ -1038,6 +1040,7 @@ error keeps those names for compatibility.
   With `sessions`: `volkterm.sessions.list()` → `[{id, name, folder, workspace, workspaceName, status}]` (terminals only, never their text),
   `.agents()` the agent commands' names, `.programs()` → `[{id, name, command, installed}]` the agents VolkTerm knows (`agent` takes their `name` too), `.models(agent)` → `[{id, name}]` what `model` can be, `.select(id)`, and `.start({name, folder, agent, model, message, resume})` → id, a new terminal in the app's workspace with
   that agent and first message once the person agrees to them; `resume` is the id of a terminal this app opened, closed or not, whose conversation (Claude Code, Codex) goes on in its folder.
+  With `typing` too: `.type(id, text)` types one line without Enter, line ends as spaces. With `microphone` the tile's page has `getUserMedia` for sound; never a job's page, never the camera.
   With `conversations` too: `.conversation(id, {limit, after})` → `{agent, model, modelID, contextPercent, folder, started, open, resumable, messages: [{id, role, text, time}]}` of such a terminal, without tool output.
   `"background": "background.html"` with `"jobs": {"check": {"every": "30m"}, "digest": {"at": "09:00"}}` (`m`, `h` or `d`, 5m at least) works without a
   tile while VolkTerm runs, once the app has been opened: for each run VolkTerm opens that page out of sight, `volkterm.onJob(async (name) => …)` in it
@@ -1056,6 +1059,14 @@ error keeps those names for compatibility.
   knows: `image`, or `build` from a subfolder, `command`, `entrypoint`, `environment`, `depends_on`, `healthcheck`, `volumes` (a named one, or `./folder` read only), `mem_limit` (1g,
   8g at most) and the like, 10 services at most; `app check` names what it refuses, such as `ports`, `privileged` and folders of the computer. Services reach
   each other by name, and the whole network. `VOLKTERM_TOKEN` in their environment is sent with each request as `X-VolkTerm-Token`. `app services ID log` prints what they wrote, `watch` follows it in a tile.
+  `"programs": {"engine": {"title": "Engine", "run": ["{{downloads}}/engine/server", "--port", "{{port}}"], "env": {"API_KEY": "{{token}}"}, "ready": "/health"}}` keeps a
+  program up on this computer, no Docker needed (`windows` with the same list there). It must listen on 127.0.0.1 at `{{port}}`; `{{token}}` (in `env` only) is a secret of its own, kept like the port, and is
+  sent with each request as `Authorization: Bearer`. `ready` is the path that answers once it can work. `const engine = volkterm.program("engine")`: `await engine.fetch(path, {method, headers,
+  body, signal, onText: (text) => …})` starts it when it is down and hands over the answer as it is written; `.state()`, `.start()`, `.stop()`, `.log()`. It ends with VolkTerm.
+  `await volkterm.downloads.get(url, path, {sha256, onProgress: ({received, total}) => …, signal})` takes a file of any size from a site of `permissions.network`; it goes on without the
+  page (ask again to follow it), continues after a break and is checked by `sha256`. `volkterm.downloads` has the calls of `files`, `.path()`, `.active()` and `.discard(path)`; the folder is one for
+  all workspaces, `{{downloads}}` in `commands` and `programs`, and in no copy of the app's data.
+  `sessions.start({agent: "claude", model, program: "engine", context: 65536})` starts Claude Code or Codex on a model that the program serves; the person is asked.
   `"commands": {"deploy": {"title": "Deploy", "run": ["bash", "{{app}}/deploy.sh", "{{version}}"], "input": {"version": "string"}, "folder": "project", "confirm": true}}`
   lets the page run that program and no other: `await volkterm.run("deploy", {version}, {onOutput: (text, isError) => …, onStart: (id) => …, stdin})` →
   `{id, status, stopped, output}`, whatever the status. The person reads every line of `commands` before the app is installed. `run` is the program and each argument apart, up to
