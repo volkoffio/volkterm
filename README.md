@@ -145,6 +145,7 @@ and may be a step behind.
   to end. You can run a relay of your own.
 - **Pairing at the computer.** Scan the QR code from **Pair Phone…**, compare six digits and allow the phone. Several
   computers can stay connected at once, and a phone can be disconnected or revoked at any time.
+- **iPhone.** The app exists; publishing it waits for our Apple Developer Program membership.
 
 **Tiles and workspaces**
 

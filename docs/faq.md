@@ -1,14 +1,30 @@
 # VolkTerm FAQ
 
-## Windows
+VolkTerm runs on macOS, Windows and Linux; the last two are in beta. An answer that names a macOS setting, Homebrew or the
+VolkTerm menu describes the Mac.
+
+## Several windows
 
 **Can I keep several windows open, and do they come back on the same monitors?**
 Yes. Each window's position and size, monitor included, is saved when it closes and restored on the next launch;
-windows open at quit reopen. A window whose monitor is gone is moved by macOS onto a screen that is there.
+windows open at quit reopen. On a Mac, a window whose monitor is gone is moved by macOS onto a screen that is there.
 
 ## Install and updates
 
-**Do I need Homebrew?**
+**Does VolkTerm run on Windows and Linux?**
+Yes, in beta. For Windows there is an installer and a `.zip`, for Linux an AppImage, a `.deb`, an `.rpm` and a `.tar.gz`, all
+in the [latest release](https://github.com/volkoffio/volkterm/releases/latest). The
+[README](../README.md#install) says what each needs.
+
+**Windows says "Windows protected your PC". Why?**
+The installer is not code-signed yet. Choose **More info**, then **Run anyway**. `SHA256SUMS-windows-linux.txt` in the same
+release lists the checksum of every Windows and Linux file.
+
+**How do updates work on Windows and Linux?**
+The same arrow in the title bar appears. A copy from the Windows installer or an AppImage updates itself; a `.deb`, `.rpm` or
+unpacked archive you replace with the new file.
+
+**Do I need Homebrew on a Mac?**
 No. Download the `.dmg` from the releases page and drag VolkTerm into Applications. Updates then install from inside
 the app: the arrow in the title bar or VolkTerm ▸ Check for Updates… downloads the new version, checks it is signed by
 the same developer as the copy you run, replaces it and offers to restart. With Homebrew the same button runs brew.
@@ -107,39 +123,46 @@ stage, but all its sessions show as tiles until a license is back.
 
 ## Remote Control: the phone app
 
-**Can I start a message on the phone and finish it on the Mac?**
-Yes. What you type in a chat is kept with the session on the Mac as you type. The tile on the Mac then shows a pencil
+**Which phones does it work with?**
+Android 7 or later: the app is the `.apk` in the [latest release](https://github.com/volkoffio/volkterm/releases/latest).
+It pairs with a computer on macOS, Windows or Linux.
+
+**Is there an iPhone app?**
+It exists, but you cannot install it yet: publishing it needs an Apple Developer Program membership, which we are waiting for.
+
+**Can I start a message on the phone and finish it on the computer?**
+Yes. What you type in a chat is kept with the session on the computer as you type. The tile there then shows a pencil
 in its header; Insert types the text into the agent's prompt without sending it, so you finish it there. Under
 Claude Code it goes in by itself once you leave the chat on the phone, while Claude waits with an empty prompt and asks
 nothing; a phone that lost its network, was locked or put away keeps its text in the field. It works
-the other way between phones and iPads too, and a message sent from anywhere clears the draft everywhere. Text typed
-straight into the Mac's terminal is not seen by the phone until it is sent.
+between two phones too, and a message sent from anywhere clears the draft everywhere. Text typed
+straight into the computer's terminal is not seen by the phone until it is sent.
 
-**Can the phone work with several Macs?**
-Yes. Scan each Mac's code (VolkTerm ▸ Pair Phone…); they all stay connected at once, and the title of the session
-list picks which one you see. Notifications come from every connected Mac, named after it. In Settings each Mac can
-be disconnected, renamed or removed. A Mac with several windows shows its sessions under each window.
+**Can the phone work with several computers?**
+Yes. Scan each computer's code (Pair Phone…); they all stay connected at once, and the title of the session
+list picks which one you see. Notifications come from every connected computer, named after it. In Settings each one can
+be disconnected, renamed or removed. A computer with several windows shows its sessions under each window.
 
-**What keeps someone else's phone off my Mac?**
-Pairing is done at the Mac: the QR code changes every 30 seconds, and a phone is paired only once you allow it there,
-with the six digits your phone shows. Every request is then signed with a key made for that Mac in the phone's secure
-hardware (the iPhone's Secure Enclave, Android's Keystore), which nothing can read; on Android it also works only for
-half an hour after the phone was unlocked, and the Mac checks the key's attestation at pairing: an unlocked bootloader
-or an app signed by someone else is shown before you allow it. The phone app locks with Face ID or a fingerprint, and a
+**What keeps someone else's phone off my computer?**
+Pairing is done at the computer: the QR code changes every 30 seconds, and a phone is paired only once you allow it there,
+with the six digits your phone shows. Every request is then signed with a key made for that computer in
+Android's Keystore, which nothing can read. The key works only for
+half an hour after the phone was unlocked, and the computer checks the key's attestation at pairing: an unlocked bootloader
+or an app signed by someone else is shown before you allow it. The phone app locks with a fingerprint, and a
 phone not seen for 30 days is unpaired. `volktermctl phone status` lists the paired phones.
 
 **Can I see my subscription limits and notifications on the phone?**
 Yes. When a subscription's 5-hour or weekly window passes 80%, a line above the session list says so; tap it, or the
-gauge at the top, for every subscription's usage, when each window resets and the sessions running as it. The bell lists what the Mac notified, and a new notification
+gauge at the top, for every subscription's usage, when each window resets and the sessions running as it. The bell lists what the computer notified, and a new notification
 shows over whatever screen is open; tap it to open its session.
 
 **Can I switch a session to another subscription from the phone?**
 Yes. Press and hold the session in the list and pick Continue as and the agent command; the conversation goes on
-under it, as from the Mac's menu. The same menu splits the session or closes its split.
+under it, as from the computer's menu. The same menu splits the session or closes its split.
 
 **Can I send the agent a picture or a file from the phone?**
 Yes. The + beside the message field picks a photo, a copied image or a file (and holds the common slash commands);
-it goes to the Mac and its path lands in the message, for the agent to read. Photos are scaled down to 2048 pixels; files stop at 20 MB.
+it goes to the computer and its path lands in the message, for the agent to read. Photos are scaled down to 2048 pixels; files stop at 20 MB.
 
 **Where is voice input on the phone?**
 In the send button: hold it to talk, tap to stop. With nothing typed a tap talks too.

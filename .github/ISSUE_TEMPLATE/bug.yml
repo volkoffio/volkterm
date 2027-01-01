@@ -20,17 +20,18 @@ body:
     id: version
     attributes:
       label: VolkTerm version
-      description: VolkTerm ▸ About, or `volktermctl version`.
+      description: The About window, or `volktermctl version`.
     validations:
       required: true
   - type: input
-    id: macos
+    id: system
     attributes:
-      label: macOS version and Mac
-      placeholder: macOS 15.7, Apple Silicon
+      label: System
+      description: The system and its version, and the processor. For Remote Control, the phone and its Android version too.
+      placeholder: macOS 15.7, Apple Silicon / Windows 11, Intel / Ubuntu 24.04, x86_64, the .deb
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: "Optional: `log show --predicate 'subsystem BEGINSWITH \"com.volkoffhq.volkterm\"' --info --last 30m` around the moment it happened."
+      description: "Optional. An issue is public, so send what Help ▸ Report a Problem… collects by email to support@volkterm.volkoff.io instead. On macOS you can also paste: `log show --predicate 'subsystem BEGINSWITH \"com.volkoffhq.volkterm\"' --info --last 30m` around the moment it happened."
       render: text
