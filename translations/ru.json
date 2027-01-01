@@ -697,6 +697,7 @@
   "List": "Список",
   "List every session's in the title bar": "Список по всем сессиям в title bar",
   "Live sessions need zmx, which %@ does not have; sessions restore as fresh shells.": "Живым сессиям нужен zmx, которого нет в %@; сессии восстанавливаются как новые оболочки.",
+  "Live sessions stopped": "Живые сессии остановлены",
   "Load from Disk": "Загрузить с диска",
   "Loading…": "Загрузка…",
   "Loading… %@ MB": "Загрузка… %@ МБ",
@@ -1480,6 +1481,7 @@
   "Your VolkTerm license has ended": "Лицензия VolkTerm закончилась",
   "Your VolkTerm license is suspended": "Лицензия VolkTerm приостановлена",
   "Your VolkTerm license was revoked": "Лицензия VolkTerm отозвана",
+  "zmx, a part of VolkTerm, is gone, perhaps taken by an antivirus. Your sessions are open again; what ran in them has ended.": "Пропал zmx, часть VolkTerm: возможно, его удалил антивирус. Ваши сессии открыты заново; то, что в них работало, завершилось.",
   "~/dev/project": "",
   "“%@” does not exist in %@. Save the file as UTF-8 to keep it.": "Символа «%@» нет в %@. Чтобы он сохранился, сохраните файл в UTF-8."
 }

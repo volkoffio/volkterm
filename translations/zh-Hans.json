@@ -697,6 +697,7 @@
   "List": "列表",
   "List every session's in the title bar": "在标题栏中列出所有会话的内容",
   "Live sessions need zmx, which %@ does not have; sessions restore as fresh shells.": "实时会话需要 zmx,而 %@ 上没有;会话将作为全新的 shell 恢复。",
+  "Live sessions stopped": "实时会话已停止",
   "Load from Disk": "从磁盘载入",
   "Loading…": "正在加载…",
   "Loading… %@ MB": "正在载入… %@ MB",
@@ -1480,6 +1481,7 @@
   "Your VolkTerm license has ended": "你的 VolkTerm 许可证已到期",
   "Your VolkTerm license is suspended": "你的 VolkTerm 许可证已暂停",
   "Your VolkTerm license was revoked": "你的 VolkTerm 许可证已被撤销",
+  "zmx, a part of VolkTerm, is gone, perhaps taken by an antivirus. Your sessions are open again; what ran in them has ended.": "VolkTerm 的组件 zmx 不见了，可能被杀毒软件移除。您的会话已重新打开；其中运行的程序已结束。",
   "~/dev/project": "",
   "“%@” does not exist in %@. Save the file as UTF-8 to keep it.": "“%@”在 %@ 中不存在。请将文件保存为 UTF-8 以保留它。"
 }

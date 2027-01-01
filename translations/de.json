@@ -697,6 +697,7 @@
   "List": "Liste",
   "List every session's in the title bar": "Die aller Sitzungen in der Titelleiste auflisten",
   "Live sessions need zmx, which %@ does not have; sessions restore as fresh shells.": "Live-Sitzungen benötigen zmx, das %@ nicht hat; Sitzungen werden als neue Shells wiederhergestellt.",
+  "Live sessions stopped": "Live-Sitzungen beendet",
   "Load from Disk": "Vom Datenträger laden",
   "Loading…": "Wird geladen …",
   "Loading… %@ MB": "Wird geladen … %@ MB",
@@ -1480,6 +1481,7 @@
   "Your VolkTerm license has ended": "Deine VolkTerm-Lizenz ist abgelaufen",
   "Your VolkTerm license is suspended": "Deine VolkTerm-Lizenz ist ausgesetzt",
   "Your VolkTerm license was revoked": "Deine VolkTerm-Lizenz wurde widerrufen",
+  "zmx, a part of VolkTerm, is gone, perhaps taken by an antivirus. Your sessions are open again; what ran in them has ended.": "zmx, ein Teil von VolkTerm, fehlt, möglicherweise hat ein Virenschutz es entfernt. Ihre Sitzungen sind wieder geöffnet; was darin lief, ist beendet.",
   "~/dev/project": "",
   "“%@” does not exist in %@. Save the file as UTF-8 to keep it.": "„%@“ gibt es in %@ nicht. Speichere die Datei als UTF-8, um es zu behalten."
 }
