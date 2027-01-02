@@ -32,7 +32,9 @@ From the releases of December 2026 and January 2027; the full list is in the
 - **Assistant.** Say what you want instead of looking for the button; your own Claude Code or Codex does it.
 - **Apps and a catalog.** Small programs in tiles of their own: Board for Jira, Pomodoro, Local Models, Dictation and others.
   Write your own or ask an agent for one.
-- **Pipelines.** Longer work in steps, with commands, agents and your approval before anything goes out.
+- **Pipelines.** Longer work in steps, with commands, agents and your approval before anything goes out. Send work back with a
+  remark, and the agent does it again.
+- **Agents come back after a restart** even when the network is late: VolkTerm keeps the conversation and tries again.
 - **Dashboard.** The sessions you choose from every workspace, live on one screen.
 - **Editor tiles.** Write letters, specs and code beside the terminals, and send the text to an agent.
 - **Theme browser.** Every theme shown as a small terminal; put one on the app, a group, a workspace or a session.

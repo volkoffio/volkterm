@@ -997,21 +997,27 @@ error keeps those names for compatibility.
   needs no running app: use it instead of guessing an `args` key.
   An automation runs shell lines and control commands as the user: treat an imported one like an installed plugin.
 - `pipeline list | show ID|FILE | import FILE|- [--replace] | run ID|FILE [--input NAME=VALUE]… [--wait] | runs [ID] [--limit N] |
-  status [RUN] | approve [RUN] [--step S] [--edits JSON] [--decline] | retry [RUN] --step S [--done [--result JSON]] |
+  status [RUN] | approve [RUN] [--step S] [--edits JSON] [--decline] | back [NOTE] [--run RUN] [--step S] [--to STEP] | retry [RUN] --step S [--done [--result JSON]] |
   cancel [RUN] | result JSON|-` — work in steps with agents and the person's approvals, kept on disk across restarts. Files
   `<config>/pipelines/ID.yaml` and `<project>/.volkterm/pipelines/*.yaml` of open sessions, read on every call.
   `list` gives `result.pipelines` (`id`, `name`, `file`, `folder`, `steps`, `inputs`, `allowed`, `lastRun`, `lastState`) and
   `result.automationProblems`; the rest give `result.pipelineRuns` (`id`, `pipeline`, `name`, `file`, `folder`, `state` running|needs-you|done|failed|
   cancelled, `created`, `finished`, `inputs`, `steps` of `id`, `name`, `kind`, `needs`, `state` waiting|running|approval|unknown|done|
-  failed|cancelled, `attempt`, `once`, `waitsForYou`, `started`, `finished`, `error`, `output`, `resultFields`, `text`, `detail`, `session`,
-  `shows`, `edit`; `runs` without `steps`). RUN is the newest when omitted. The person is asked before a pipeline's first run and
-  the first after a change, and before `approve` and a `retry` of a `once` step from a command: never approve unless they told you to.
-  Event `pipeline.changed` (`payload.source` the run, `status`, `name`, `text` the step). The tile: `session new --canvas pipelines/runs`.
+  failed|cancelled|skipped, `attempt`, `once`, `waitsForYou`, `started`, `finished`, `error`, `output`, `resultFields`, `text`, `detail`, `session`,
+  `shows`, `edit`, `pass`, `when`, `skipped` the reason, `round` from 2 on, `backTo` where work can go back to, `child` the nested run; `returns` of `from`, `to`, `note`, `auto`, `at`;
+  `parent` the run that started it; `runs` without `steps` and `returns`). RUN is the newest when omitted. The person is asked before a pipeline's first run and
+  the first after a change, and before `approve`, `back` and a `retry` of a `once` step from a command: never approve or send back unless they told you to.
+  `back` has the agent step TO (an approval's `back`, a check's `on_fail`, or the only one before it) do its work again with NOTE, and what depends on it runs again; from a failed step
+  its error goes along. Not through a `once` step that ran.
+  Event `pipeline.changed` (`payload.source` the run, `status`, `name`, `text` the step; `status` `returned` when work went back, `text` the agent step). The tile: `session new --canvas pipelines/runs`.
   Document: `version: 1`, `id`, `name`, `folder`, `inputs` (`{type, required, default, title}`; types `string`, `number`, `boolean`,
   `path`, `list`), `steps`. Step: `id`, `name`, `needs` (the step above unless given; `[]` starts at once), exactly one of `shell`,
-  `app` (an action of a mini-app, `com.example.writer/draft`, with `input` `{FIELD: TEXT}` beside it), `agent` (`use`, `model`, `prompt`, `window: false` for a background answer that only reads files), `approve` (`show`, `edit`, `message`);
+  `app` (an action of a mini-app, `com.example.writer/draft`, with `input` `{FIELD: TEXT}` beside it), `agent` (`use`, `model`, `prompt`, `window: false` for a background answer that only reads files), `approve` (`show`, `edit`, `message`, `back` the agent step that redoes it),
+  `pipeline` (`{id, input: {NAME: TEXT}}`, another pipeline run to its end; its results are `{{steps.ID.INNER.FIELD}}`; no `output`, `once`, `attempts`, `timeout` or `pass` of its own);
   `output` (field: type; a shell step prints them as its last line of JSON), `once: true` for what must not run twice, `timeout`
-  (`90s`, `30m`, `2h`), `attempts` (not with `once`). Templates: `{{inputs.X}}`, `{{steps.ID.FIELD}}`, `{{steps.ID.text}}`,
+  (`90s`, `30m`, `2h`), `attempts` (not with `once`), `pass` (a condition on its own fields or a list of them, or the step fails: `problems is empty`, `ok`, `not ok`, `score >= 8`, `verdict == good`),
+  `on_fail: {back: STEP, rounds: N}` (sends the failure to that agent step by itself, 3 times unless given, then calls the person), `when` (the same conditions on `inputs.X`, `steps.ID.FIELD`, and `steps.ID ran`;
+  else the step is `skipped`, and the steps after it go on: give the rest of a branch `when: steps.FIRST ran`). Templates: `{{inputs.X}}`, `{{steps.ID.FIELD}}`, `{{steps.ID.text}}`,
   `{{steps.APPROVAL.ID.FIELD}}` after edits, `{{run.id}}`, `{{run.folder}}`; unquoted in shell.
 - `app list | open ID [--workspace W] [--new] [--no-select] | new FOLDER (--id ID [--typescript] | --site URL) [--name N] [--author A] | check FOLDER | dev FOLDER |
   catalog [WORDS…] | install ID|FOLDER|URL | update [ID] [--check] | rename ID [NAME] | query ID SQL… [--params JSON] [--database D] [--workspace W] | agents ID off|read|write |
@@ -1026,7 +1032,7 @@ error keeps those names for compatibility.
   `panel` alone answers `shown` or `hidden`; `place --off` closes the app's tile there and stops its jobs, its data stays. `data export` writes `.db` files
   without keys; `import` and `copy` keep what they replaced in `replaced/`. `make` turns a web site into an app.
   `catalog` lists the reviewed apps of github.com/volkoffio/volkterm-apps in `result.catalog` (`id`, `name`, `version`, `author`, `description`, `source`, `installed`, `needs`);
-  `install ID` takes one at the commit read there, and `update` follows the catalog. `rename` gives an app the person's own name, without NAME its author's again.
+  `install ID` takes one at the commit read there, and `update` follows the catalog. Installing an app whose `id` another app here has, from another place or author, fails: `remove` that one first, or give yours another `id`. `rename` gives an app the person's own name, without NAME its author's again.
   `query` reads or changes the app's SQLite data (`result.answer`: per statement its rows, or `{changes, lastId}`; all or nothing). Prefer an action of the app where one does it. Put values into
   `--params`, read `SELECT sql FROM sqlite_master` and the app's `guide` first, and never change its tables. The person is asked before the first reading and the first change; `agents` sets that answer.
   `backups` lists the copies VolkTerm made of the app and its data in all workspaces (before each new version, and hourly before agents' changes; three of each `reason`), `restore` brings one back and keeps what was there. Restore only when asked.
@@ -1142,6 +1148,11 @@ error keeps those names for compatibility.
   crash, reboot or Re-run launch; each pane's shell is already usable). Idempotent; `result.affected` is the
   number of panes started. Read the node's `launch` (`waiting` or `starting`) and `launchPosition` (1 = next), and the
   tree's `launchQueue` (`waiting`, `starting`, `limit`, `used`, `hold`); omitted once everything started.
+- `session resume [--pane left|right] [--dismiss] [--target] [--window W]` — type the line that brings back a pane's agent
+  that exited when a launch restored it, or that a switch ended. A failed restore is retried after 15, 30 and 60 seconds
+  and on a network change, then left to the user. Errors: nothing to resume, the pane runs a program, or it holds unsent
+  text. `--dismiss` drops the offer and its marker. Read the node's `stopped`: `reason` (`resume_failed`), `resumable`
+  (true while this command has something to do), `retryAt`, `waiting` (`never` once given up on).
 - `session seen [--target] [--window W]` — clear the session's unseen-notification badge without changing
   the selection, focus, or agent status. It is the focus-free counterpart to `notify`: `notify` (and a
   terminal's own OSC 9/777) raise the red badge, and until now the only way to clear it was visiting the
@@ -2189,7 +2200,7 @@ quit. Consumption is unchanged — the next launch arms each captured command on
 (no `--window`), prints `count`, the number of panes it captured a command for (main and shown split count
 one each). It runs only when `rerun` is configured for the next launch. Configured fresh-shell and live
 modes return `restore.capture requires rerun mode; configured restore mode is MODE`; Live captures by itself every
-five minutes, a capture a surviving daemon ignores. A capture is only as
+two minutes, a capture a surviving daemon ignores. A capture is only as
 fresh as its last run: a pager or a build that has finished since still re-runs after a crash, which
 `restore clear` drops wholesale and `restore-denylist.conf` prevents per program. Typed at a prompt the
 command records ITSELF, since while it runs it is that pane's foreground process and the pane comes back
@@ -2459,7 +2470,7 @@ a terminal surface's.
 ## Errors you may see
 
 `<command> needs the person's approval on the Mac, and it was not given` (the person denied the Allow dialog, or did not answer
-within 60 seconds): raised for `license.signout`, a `proxy`/`agent.proxy` set, `automation.import`, a new or changed pipeline's `pipeline.run`, `pipeline.approve`, `automation.run` of an
+within 60 seconds): raised for `license.signout`, a `proxy`/`agent.proxy` set, `automation.import`, a new or changed pipeline's `pipeline.run`, `pipeline.approve`, `pipeline.back`, `automation.run` of an
 automation with a shell action, `plugin.enable` and `phone.disconnect --revoke` when the caller is an agent on the socket, a plugin
 page or an automation. `license` omits `email` and `device` for those callers. `session.background image` needs an absolute path.
 
