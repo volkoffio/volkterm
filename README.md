@@ -1,27 +1,33 @@
-# VolkTerm - a terminal for running many coding agents at once
+<div align="center">
 
-**[Website](https://volkterm.volkoff.io)** · [Download](https://github.com/volkoffio/volkterm/releases/latest) · [Command reference](docs/commands.md) · [FAQ](docs/faq.md)
+<img src="docs/screenshots/icon.png" width="96" alt="VolkTerm icon">
 
-VolkTerm is a terminal for **macOS, Windows and Linux**, for working with several coding agents at once. A workspace is a
-screen of terminal tiles, workspaces sit in groups, and a file tree and a VS Code editor live beside the tiles. Every
-agent comes back after a reboot as it was started. Away from the desk, you answer your agents from an Android phone.
+# VolkTerm
 
-Terminals run on [Ghostty](https://ghostty.org)'s engine. VolkTerm is a fork of
-[agterm](https://github.com/umputun/agterm) by [Umputun](https://github.com/umputun) and keeps its full control API:
-almost everything is scriptable through the `volktermctl` CLI.
+### Many coding agents, one screen
 
-| | Runs on | Status |
-|---|---|---|
-| macOS | macOS 14 or later, Apple Silicon and Intel | released |
-| Windows | Intel/AMD; ARM64 with Windows 11 | beta |
-| Linux | x86_64 and ARM64 | beta |
-| Android (Remote Control) | Android 7 or later | released |
+The terminal for Claude Code, Codex and other agents, on macOS, Windows and Linux.
 
-This repository holds the releases, the documentation and the issue tracker; the source is kept separately.
+**[Download](https://github.com/volkoffio/volkterm/releases/latest)** · **[Install](#install)** · **[Watch the tour (1:32)](https://youtu.be/zTVRAG1wM5c)** · **[Website](https://volkterm.volkoff.io)** · **[FAQ](docs/faq.md)**
+
+</div>
+
+| The problem | In VolkTerm |
+|---|---|
+| 🔎 **Which agent is waiting for me?** | Each one is marked working, waiting or done |
+| 🪟 **Too many windows and tabs** | Agents side by side as tiles, grouped by project |
+| ⏳ **The limit ran out halfway** | Continue the same conversation on another subscription ⭐ |
+| 🔄 **A reboot closed everything** | Windows, tiles and agent conversations come back |
+| 📱 **I am away from the computer** | Read and answer your agents from an Android phone |
+| ✅ **I lose track of the tasks** | A board with a column for each stage ⭐, and sticky notes |
+| 📝 **Specs and code are in another app** | File tree, editor and Markdown preview beside the agent |
+| 🚀 **The same steps for every release** | A pipeline runs them and waits for your approval |
+| 🎛 **Where is that setting?** | Tell the Assistant what you want in your own words |
+| 🎨 **All terminals look alike** | A theme, color or live wallpaper for each project |
+
+VolkTerm is free to use; ⭐ needs a [license](docs/faq.md#license). **[Install it](#install)**
 
 [![VolkTerm in 46 seconds: a new workspace, Ask About Selection, tiles, the editor, stage boards, the strip layout, sticky notes, the file tree, the dashboard, a control-API dialog, subscriptions and their limits](docs/screenshots/demo.gif)](https://youtu.be/zTVRAG1wM5c)
-
-**[▶ Watch the tour with sound on YouTube (1:32)](https://youtu.be/zTVRAG1wM5c)**
 
 ## What's new
 
@@ -44,6 +50,13 @@ From the releases of December 2026 and January 2027; the full list is in the
 ## Install
 
 Every file is in the [latest release](https://github.com/volkoffio/volkterm/releases/latest).
+
+| | Runs on | Status |
+|---|---|---|
+| macOS | macOS 14 or later, Apple Silicon and Intel | released |
+| Windows | Intel/AMD; ARM64 with Windows 11 | beta |
+| Linux | x86_64 and ARM64 | beta |
+| Android (Remote Control) | Android 7 or later | released |
 
 ### macOS
 
@@ -132,7 +145,7 @@ An agent told to continue after its rate limit, the subscription's limits at the
 
 </details>
 
-## What it does
+## Every feature
 
 The shortcuts here are the Mac's. Windows and Linux have most of the same features; they are in beta
 and may be a step behind.
@@ -148,6 +161,9 @@ and may be a step behind.
 - **Pairing at the computer.** Scan the QR code from **Pair Phone…**, compare six digits and allow the phone. Several
   computers can stay connected at once, and a phone can be disconnected or revoked at any time.
 - **iPhone.** The app exists; publishing it waits for our Apple Developer Program membership.
+
+<details>
+<summary><b>Show all the other features</b></summary>
 
 **Tiles and workspaces**
 
@@ -229,7 +245,9 @@ and may be a step behind.
 - **Keymap and hooks**: rebind every action, bind shell lines to chords, run scripts on events.
 - **Remote sessions**: attach a live session running on another Mac or a Windows PC over SSH.
 
-## Scripting volkterm
+</details>
+
+## Scripting VolkTerm
 
 `volktermctl` talks to the running app over a local socket, and every state it sets reads back in `tree`:
 
@@ -262,6 +280,13 @@ If VolkTerm hangs, crashes or grows in memory, **Help ▸ Report a Problem…** 
 to support@volkterm.volkoff.io: VolkTerm's own log, the crash and hang reports the system keeps about it, and its settings
 without secrets; nothing from your terminals.
 
+## License
+
+VolkTerm is free to use, with paid features; see [LICENSE](LICENSE). It is based on agterm, under the MIT license in
+[LICENSE-MIT](LICENSE-MIT). The documentation and the cookbook are under the MIT license too.
+
+This repository holds the releases, the documentation and the issue tracker; the source is kept separately.
+
 ## Credits
 
 - **[agterm](https://github.com/umputun/agterm)** by [Umputun](https://github.com/umputun) and its contributors is the
@@ -272,8 +297,3 @@ without secrets; nothing from your terminals.
 - **[Ghostty](https://github.com/ghostty-org/ghostty)** (MIT) provides libghostty, which does the real terminal work.
 - **[Monaco Editor](https://github.com/microsoft/monaco-editor)**, **[markdown-it](https://github.com/markdown-it/markdown-it)**
   and **[github-markdown-css](https://github.com/sindresorhus/github-markdown-css)** (MIT) power the file preview.
-
-## License
-
-VolkTerm is free to use, with paid features; see [LICENSE](LICENSE). It is based on agterm, under the MIT license in
-[LICENSE-MIT](LICENSE-MIT). The documentation and the cookbook are under the MIT license too.
