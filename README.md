@@ -13,7 +13,7 @@ almost everything is scriptable through the `volktermctl` CLI.
 | | Runs on | Status |
 |---|---|---|
 | macOS | macOS 14 or later, Apple Silicon and Intel | released |
-| Windows | Intel/AMD | beta |
+| Windows | Intel/AMD; ARM64 with Windows 11 | beta |
 | Linux | x86_64 and ARM64 | beta |
 | Android (Remote Control) | Android 7 or later | released |
 
@@ -69,9 +69,9 @@ agent skill.
 
 ### Windows (beta)
 
-Run `VolkTerm-<version>-windows-x64-setup.exe`. It installs for your user and asks for no administrator rights; the `.zip`
+Run `VolkTerm-<version>-windows-x64-setup.exe`, or `-arm64-setup.exe` on an ARM computer with Windows 11. It installs for your user and asks for no administrator rights; the `.zip`
 holds the same files unpacked. The installer is not code-signed yet, so SmartScreen may say "Windows protected your PC":
-choose **More info**, then **Run anyway**. Windows on ARM has no files in the latest release; its notes say why.
+choose **More info**, then **Run anyway**.
 
 ### Linux (beta)
 
@@ -81,7 +81,7 @@ Vulkan, `libxkbcommon-x11`, fontconfig, freetype and WebKitGTK 4.1 from your dis
 ### Android
 
 `VolkTerm-<version>-android.apk` is the phone side of [Remote Control](#remote-control): allow your browser to install
-apps, open the file, then scan the code from **Pair Phone…** on the computer.
+apps, open the file, then scan the code from Settings ▸ Remote Control ▸ **Pair Phone…** on the computer.
 
 ### Updates
 

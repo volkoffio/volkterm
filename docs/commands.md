@@ -784,6 +784,13 @@ error keeps those names for compatibility.
 - `proxy [URL] [--clear] [--app on|off] [--sessions on|off]` — VolkTerm's own proxy: its connections (`--app`) and
   new shells' `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY`, both cases (`--sessions`); both on by default, open shells keep
   theirs. An agent command's proxy wins over it. Read back `result.proxy` (`url`, `app`, `sessions`).
+- `agent add NAME (--command LINE | --account claude|codex) [--prompt TEXT] [--shortcut KEYS] [--proxy URL|direct]` — a new agent
+  command, as in Settings ▸ Agents. `--account` makes a second account of an agent already set up here: a config folder of its own
+  (`~/.claude-NAME`, `~/.codex-NAME`) for the sign-in, with the first account's conversations, settings, hooks and skills linked in, and
+  the command that uses it (and a plain `claude`/`codex` command for the first account when there was none). Nobody is signed in there yet: start it once (`session new --agent NAME`) and let the user sign in.
+  `agent context --app --on-limit NAME` then moves sessions to it at the limit. `agent set NAME [--rename NEW] [the same options]`
+  changes one, what is not given staying; `agent remove NAME` removes it, leaving an account's folder. The user approves each in a
+  dialog. Read back with `agent list`; the answer never repeats the command line, which may hold a token.
 - `agent proxy [URL|direct] [--agent NAME] [--clear]` — the proxy agents started from agent commands connect through
   (`HTTPS_PROXY`/`HTTP_PROXY` on their line): the global one, or one command's own with `--agent` (`direct` = none);
   omit the URL to read it. `result.text` is the proxy in force or `none`.
@@ -821,7 +828,8 @@ error keeps those names for compatibility.
   usage limit (`rate_limit`) continues its conversation under it at once, typed `continue`, instead of waiting for the
   reset, and a limit on that one goes back to the command it left (the session node's `limitReturn`, else the bare
   `claude` one); it waits when the other's limit is spent too, or it stopped at its limit within the last hour
-  (`off` stores `""`, wait).
+  (`off` stores `""`, wait). Claude Code and Codex each have their own: a command that starts Codex is stored as `onLimitCodex`,
+  so give one, then the other; `off` and `inherit` set both.
   Without options it reads: `result.agentContext` (`own`, the app's with `--app`, and for a session
   `effective` and `handoff`); the tree's sessions, workspaces and groups carry their own as `agentContext`.
 - The session node's `agent` carries `cache` from Claude Code's status line (v2.1.251 or later): `warm`, `ttl` (`5m`, or
@@ -958,7 +966,7 @@ error keeps those names for compatibility.
   group, key `<plugin id>.<name>` (`jira.site`), saved; `result.pluginData`, and the tree's `pluginData` on
   workspaces and in `groups`.
 - `automation list | show ID [--format yaml|json] | import FILE|- [--replace] | export ID [-o FILE] | delete ID | enable ID |
-  disable ID | run ID | runs ID | reload | schema` — automations, files `<config>/automations/ID.yaml` (`.yml` and `.json` load too).
+  disable ID | run ID | runs ID | reload | schema | step -- COMMAND` — automations, files `<config>/automations/ID.yaml` (`.yml` and `.json` load too).
   `list` gives `result.automations` (`id`, `name`, `enabled`, `trigger`, `nodes`, `file`, `lastRun`, `lastOutcome`,
   `paused`, `warnings` with `node`, `message`: placeholders that are always empty) and `result.automationProblems` (`file`, `problems` with `node`, `message`); `show`/`export` return the
   document as `result.text`; `import` checks it (all problems come back in one error), refuses an id already taken
@@ -983,8 +991,10 @@ error keeps those names for compatibility.
   `{{event.payload.status}}` (`idle`, `active`, `blocked`, `completed`; `previous` is the one before), never `{{event.status}}`; a label's change is
   `payload.source`, `.text`, `.previous`; a notification's `payload.title`, `.body`. `session` is there only after a `sessions` node.
   A failed control command stops that session's branch; a non-zero shell exit marks the run
-  and the flow goes on. One run at a time per automation: events arriving meanwhile wait and go to the next run
-  together (`event` is the latest); more than 20 event-triggered starts in a minute pauses it (`paused`; `enable ID on` or a re-import clears it); 10,000 node steps per run at most. `session.stage` takes its stage in `args.mode`; unknown `args` keys are refused at load.
+  and the flow goes on. One run at a time per automation: events arriving meanwhile, or within a second of each other, wait and go together:
+  one run takes them all, but when a step reads `{{event…}}` each session among them gets a run with its own latest event; more than 20 event-triggered starts in a minute pauses it (`paused`; `enable ID on` or a re-import clears it); 10,000 node steps per run at most. `session.stage` takes its stage in `args.mode`, `session.theme` its theme in `args.name`; unknown `args` keys are refused at load.
+  `automation step -- session theme Dracula --target '{{session.id}}'` prints the `control` node for a `volktermctl` command, runs nothing and
+  needs no running app: use it instead of guessing an `args` key.
   An automation runs shell lines and control commands as the user: treat an imported one like an installed plugin.
 - `pipeline list | show ID|FILE | import FILE|- [--replace] | run ID|FILE [--input NAME=VALUE]… [--wait] | runs [ID] [--limit N] |
   status [RUN] | approve [RUN] [--step S] [--edits JSON] [--decline] | retry [RUN] --step S [--done [--result JSON]] |
@@ -1746,18 +1756,21 @@ hiding under covers, and cancellation rules.
 
 `volktermctl assistant [show|hide|toggle]` — a floating chat where the user asks for things in words and an agent of theirs
 (Claude Code or Codex, on their subscription) does them through `volktermctl mcp`. Tree top level: `assistant: true`
-while shown. Every subcommand answers with `assistant {visible, running, agent, agents}`.
+while shown. Every subcommand answers with `assistant {visible, running, agent, agents, model, models}`.
 
 - `assistant ask TEXT` — show it and ask; returns at once and errors while a request runs or when nobody is chosen to answer.
 - `assistant log [--all] [--json]` — the conversation with every command it ran and what came back; `--all` every kept one.
 - `assistant new`, `assistant stop`, `assistant agent [NAME]` (read, or choose who answers).
+- `assistant model [NAME|default]` — read, or choose the model that agent answers with, kept per agent and used from the next request on.
+  Claude Code starts with `sonnet`, whatever the subscription's own default is; `default` gives that one. Read back as `assistant.model`
+  (absent = the agent's default) and `assistant.models`; a conversation in `log` has the `model` Claude Code said it answered with.
 
 ## mcp
 
 `volktermctl mcp [--confirm-agents]` — an MCP server on stdin/stdout for any MCP client:
 `{"command": "volktermctl", "args": ["mcp"]}`. Tools: `find_commands`, `run_command`, `list_sessions` (by subscription, status,
 idle and unused time, across windows), `list_agents`, `start_agent`,
-`guide` (how to write a workflow, an automation, a pipeline, a plugin or an app), `save_automation`, `save_pipeline`, `read_plugin`, `save_plugin`, `read_app`, `save_app`. Commands that run a program, type into a session, close or
+`guide` (how to set up accounts, how to write a workflow, an automation, a pipeline, a plugin or an app), `save_automation`, `save_pipeline`, `read_plugin`, `save_plugin`, `read_app`, `save_app`. Commands that run a program, type into a session, close or
 delete something wait for the user's approval in a dialog; a few (events, attach plumbing, sign-in) are refused. Tokens are
 masked in answers. `mcp --app ID [--workspace W]` serves one mini-app: a tool for each of its actions, and `data_schema`, `data_read`, `data_change`. An agent inside a session should call `volktermctl` directly instead.
 
@@ -1766,7 +1779,7 @@ masked in answers. `mcp --app ID [--workspace W]` serves one mini-app: a tool fo
 `volktermctl settings list [WORDS]` — what the Settings window holds (fonts, sizes, opacity, notifications, status glyphs,
 interface elements) as `result.settings`: `key`, `title`, `pane`, `value`, `defaultValue`, and `values` or `minimum`/`maximum`.
 `volktermctl settings set KEY VALUE` changes one and returns it; `default` takes it back; a value that does not fit is refused.
-Theme, proxy, restore mode, reading width, wallpaper and agent context have commands of their own.
+Theme, proxy, restore mode, reading width, wallpaper, agent commands, shortcuts (`keymap bind`) and agent context have commands of their own.
 
 ## quick
 
@@ -1879,6 +1892,10 @@ isn't realized.
 
 `volktermctl keymap reload` — re-read and apply `keymap.conf`; returns `result.count` = the number of
 parse diagnostics (0 = clean). App-global (no `--window`).
+
+`volktermctl keymap bind ACTION SHORTCUT|default` — put a built-in action on a shortcut in `keymap.conf` (several joined with `|`), or
+back on its default, and apply it; returns `result.count` like `keymap reload`. A shortcut that does not parse or that something
+else holds is refused and the file stays as it was. Other lines and comments are kept. Read back with `keymap list`.
 
 `volktermctl keymap list` — the read side of `keymap.reload`. App-global, no target and no args. Returns
 `result.keymap`:
